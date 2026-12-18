@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuTeX — visual KaTeX formula editor</title>
+<meta name="claude:search" content="Demo of QuTeX, a visual math formula editor library that renders with KaTeX and lets you click and type inside the rendered formula, like MathQuill or MathLive. It has a symbol palette, matrices, mhchem chemistry, a LaTeX code view, an English, Azerbaijani and Russian interface, and an Editor.js block tool shown in a live document. White page with red and slate accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e7edf0);--mute:light-dark(#5b6670,#9aabb5);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb0cf);--panel:light-dark(#e3ecf0,#1a2a33);--rule:light-dark(#d3dde3,#2b3d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 16px 56px}
+header h1,main>section>h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:grid;gap:8px;padding-bottom:18px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px 5px}
+.langs{display:inline-flex;border:1px solid var(--rule)}
+.langs button{min-height:40px;min-width:48px;padding:0 12px;border:0;border-left:1px solid var(--rule);background:transparent;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute)}
+.langs button:first-child{border-left:0}
+.langs button.on{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:10px 0 0}
+header p{margin:0;color:var(--mute);max-width:68ch}
+</style>
+<header>
+  <div class="top"><span class="tab" data-t="tab">QuTeX · KaTeX visual editor</span>
+    <div class="langs" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="az" lang="az">AZ</button><button data-l="ru" lang="ru">RU</button></div></div>
+  <h1 data-t="h1">Edit math right where it renders</h1>
+  <p data-t="lead">Click anywhere in the formula and type.</p>
+</header>
+
+<div id="main"></div>
+
+<style>
+.ejs{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ejs>h2,.use>h2,.help>h2{font-size:24px;line-height:1.2;margin:0;border-top:1px solid var(--ink);padding-top:12px}
+.ejs>p{margin:0;color:var(--mute);max-width:70ch}
+.paper{background:#fff;color:#121212;border:1px solid var(--rule);padding:18px 18px 8px;min-height:260px}
+.paper .ce-block__content,.paper .ce-toolbar__content{max-width:760px}
+.paper .qutex-ejs{margin:6px 0}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);cursor:pointer}
+.btn:hover{border-color:var(--slate)}
+pre{margin:0;overflow-x:auto;background:var(--panel);padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:340px}
+</style>
+<section class="ejs">
+  <h2 data-t="ejsTitle">In Editor.js</h2>
+  <p data-t="ejsLead">The same editor as an Editor.js block.</p>
+  <div class="paper"><div id="ejs"></div></div>
+  <p class="sample" data-t="sample">Sample content.</p>
+  <div class="row"><button class="btn" id="saveBtn" data-t="save">Show saved data</button></div>
+  <pre id="saved" hidden></pre>
+</section>
+
+<style>
+.use{margin-top:44px;display:grid;gap:12px}
+.use>p{margin:0;color:var(--mute);max-width:70ch}
+.snip{display:grid;gap:6px}
+.snip .row{justify-content:space-between}
+.snip b{font-size:15px}
+.snip .btn{min-height:36px;font-size:14px}
+</style>
+<section class="use">
+  <h2 data-t="useTitle">Use it in your project</h2>
+  <p data-t="useLead">Load KaTeX (and mhchem for chemistry), then the library.</p>
+  <div class="snip"><div class="row"><b data-t="useScript">Script tag</b><button class="btn" data-copy="c1" data-t="copy">Copy</button></div><pre id="c1"></pre></div>
+  <div class="snip"><div class="row"><b data-t="useEjs">Editor.js</b><button class="btn" data-copy="c2" data-t="copy">Copy</button></div><pre id="c2"></pre></div>
+</section>
+
+<style>
+.help{margin-top:44px}
+.help ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px;padding:0;margin:12px 0 0;list-style:none}
+.help li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+kbd{font:13px ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--rule);padding:1px 5px}
+</style>
+<section class="help">
+  <h2 data-t="helpTitle">Typing shortcuts</h2>
+  <ul id="help"></ul>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/mhchem.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@2.31.7/dist/editorjs.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/header@2.8.9/dist/header.umd.js"></script>
+<script src="../dist/qutex.min.js"></script>
+<script>
+{
+const {QuTeXEditor, FormulaTool, strings} = window.QuTeX;
+const $ = id => document.getElementById(id);
+
+const PAGE = {
+  en: {tab: 'QuTeX · KaTeX visual editor', h1: 'Edit math right where it renders',
+    lead: 'Click anywhere in the formula and type. Fractions, roots, scripts, matrices and chemical equations are real boxes you can step into. Switch to LaTeX at any time to see or edit the code.',
+    ejsTitle: 'In Editor.js', ejsLead: 'The same editor as an Editor.js block. Click + and choose Formula, or click a formula to edit it. The toolbar appears only while you edit.',
+    sample: 'Sample content', save: 'Show saved data', hide: 'Hide saved data', helpTitle: 'Typing shortcuts',
+    useTitle: 'Use it in your project', useLead: 'Load KaTeX (and mhchem for chemistry), then the library. The CDN links work once the package is published to npm as qutex.',
+    useScript: 'Script tag', useEjs: 'Editor.js', copy: 'Copy', copied: 'Copied',
+    doc: [['header', {text: 'Energy and reactions', level: 2}], ['paragraph', {text: 'The kinetic energy of a moving body:'}], ['formula', {latex: 'E_k=\\frac{1}{2}mv^2', display: true}],
+      ['paragraph', {text: 'Combustion of methane:'}], ['formula', {latex: '\\ce{CH4 + 2O2 -> CO2 + 2H2O}', display: true}]]},
+  az: {tab: 'QuTeX · KaTeX vizual redaktoru', h1: 'Riyaziyyatı göründüyü yerdə redaktə edin',
+    lead: 'Düsturun istənilən yerinə klikləyin və yazın. Kəsrlər, köklər, indekslər, matrislər və kimyəvi tənliklər içinə daxil ola biləcəyiniz real xanalardır. Kodu görmək və ya dəyişmək üçün istənilən vaxt LaTeX görünüşünə keçin.',
+    ejsTitle: 'Editor.js daxilində', ejsLead: 'Eyni redaktor Editor.js bloku kimi. + düyməsini basıb «Düstur»u seçin və ya redaktə etmək üçün düstura klikləyin. Alətlər paneli yalnız redaktə zamanı görünür.',
+    sample: 'Nümunə məzmun', save: 'Saxlanmış məlumatı göstər', hide: 'Saxlanmış məlumatı gizlət', helpTitle: 'Yazı qısayolları',
+    useTitle: 'Öz layihənizdə istifadə edin', useLead: 'Əvvəlcə KaTeX-i (kimya üçün mhchem-i də), sonra kitabxananı yükləyin. CDN keçidləri paket npm-də qutex adı ilə dərc olunduqdan sonra işləyəcək.',
+    useScript: 'Script teqi', useEjs: 'Editor.js', copy: 'Kopyala', copied: 'Kopyalandı',
+    doc: [['header', {text: 'Enerji və reaksiyalar', level: 2}], ['paragraph', {text: 'Hərəkət edən cismin kinetik enerjisi:'}], ['formula', {latex: 'E_k=\\frac{1}{2}mv^2', display: true}],
+      ['paragraph', {text: 'Metanın yanması:'}], ['formula', {latex: '\\ce{CH4 + 2O2 -> CO2 + 2H2O}', display: true}]]},
+  ru: {tab: 'QuTeX · визуальный редактор KaTeX', h1: 'Редактируйте формулы там, где они отображаются',
+    lead: 'Щёлкните в любом месте формулы и печатайте. Дроби, корни, индексы, матрицы и химические уравнения — настоящие поля, в которые можно войти. Переключитесь на LaTeX, чтобы увидеть или изменить код.',
+    ejsTitle: 'В Editor.js', ejsLead: 'Тот же редактор в виде блока Editor.js. Нажмите + и выберите «Формула» или щёлкните по формуле, чтобы изменить её. Панель инструментов появляется только во время редактирования.',
+    sample: 'Пример содержимого', save: 'Показать сохранённые данные', hide: 'Скрыть сохранённые данные', helpTitle: 'Сочетания клавиш при наборе',
+    useTitle: 'Подключение к своему проекту', useLead: 'Сначала подключите KaTeX (и mhchem для химии), затем библиотеку. Ссылки на CDN заработают после публикации пакета в npm под именем qutex.',
+    useScript: 'Тег script', useEjs: 'Editor.js', copy: 'Копировать', copied: 'Скопировано',
+    doc: [['header', {text: 'Энергия и реакции', level: 2}], ['paragraph', {text: 'Кинетическая энергия движущегося тела:'}], ['formula', {latex: 'E_k=\\frac{1}{2}mv^2', display: true}],
+      ['paragraph', {text: 'Горение метана:'}], ['formula', {latex: '\\ce{CH4 + 2O2 -> CO2 + 2H2O}', display: true}]]}
+};
+const EJS_I18N = {
+  az: {messages: {toolNames: {Text: 'Mətn', Heading: 'Başlıq', Formula: 'Düstur'}, ui: {blockTunes: {toggler: {'Click to tune': 'Tənzimləmək üçün klikləyin'}}, toolbar: {toolbox: {Add: 'Əlavə et'}}, popover: {Filter: 'Axtar', 'Nothing found': 'Heç nə tapılmadı', 'Convert to': 'Çevir'}},
+    blockTunes: {delete: {Delete: 'Sil', 'Click to delete': 'Silmək üçün klikləyin'}, moveUp: {'Move up': 'Yuxarı'}, moveDown: {'Move down': 'Aşağı'}}}},
+  ru: {messages: {toolNames: {Text: 'Текст', Heading: 'Заголовок', Formula: 'Формула'}, ui: {blockTunes: {toggler: {'Click to tune': 'Нажмите, чтобы настроить'}}, toolbar: {toolbox: {Add: 'Добавить'}}, popover: {Filter: 'Поиск', 'Nothing found': 'Ничего не найдено', 'Convert to': 'Преобразовать'}},
+    blockTunes: {delete: {Delete: 'Удалить', 'Click to delete': 'Нажмите, чтобы удалить'}, moveUp: {'Move up': 'Переместить вверх'}, moveDown: {'Move down': 'Переместить вниз'}}}}
+};
+const SNIP1 = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/qutex@0.1/dist/qutex.min.js"><\/script>
+
+<div id="formula"></div>
+<script>
+  const editor = new QuTeX.QuTeXEditor(document.getElementById('formula'), {
+    latex: 'x=\\\\frac{-b\\\\pm\\\\sqrt{b^2-4ac}}{2a}',
+    lang: 'az',                       // 'en' | 'az' | 'ru'
+    onChange: latex => console.log(latex)
+  });
+<\/script>`;
+const SNIP2 = `import EditorJS from '@editorjs/editorjs';
+import katex from 'katex';
+import 'katex/contrib/mhchem';
+import 'katex/dist/katex.min.css';
+import FormulaTool from 'qutex/editorjs';
+
+new EditorJS({
+  holder: 'editor',
+  tools: {
+    formula: { class: FormulaTool, config: { katex, lang: 'ru' } }
+  }
+});
+// saved block: { type: 'formula', data: { latex: 'E=mc^2', display: true } }`;
+$('c1').textContent = SNIP1; $('c2').textContent = SNIP2;
+
+const theme = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || t === 'light' ? t : 'auto'; };
+let lang = 'en';
+try { lang = localStorage.getItem('qutex-lang') || (/^(az|ru)/.test(navigator.language) ? navigator.language.slice(0, 2) : 'en'); } catch (e) {}
+if (!PAGE[lang]) lang = 'en';
+
+const main = new QuTeXEditor($('main'), {latex: 'x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}', lang, theme: theme(), storageKey: 'qutex-demo'});
+new MutationObserver(() => main.element.dataset.theme = theme()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
+let ejs = null, ejsData = null, edited = false;
+let chain = Promise.resolve();
+const makeEjs = () => (chain = chain.then(buildEjs, buildEjs));
+async function buildEjs() {
+  if (ejs) { try { ejsData = await ejs.save(); } catch (e) {} await ejs.isReady; ejs.destroy(); }
+  const P = PAGE[lang];
+  const data = edited && ejsData ? ejsData : {blocks: P.doc.map(([type, data]) => ({type, data}))};
+  let ready = false;
+  ejs = new EditorJS({
+    holder: 'ejs', data, minHeight: 60, onChange: () => { if (ready) edited = true; }, i18n: EJS_I18N[lang] || {},
+    tools: {header: {class: Header, config: {levels: [2, 3], defaultLevel: 2}}, formula: {class: FormulaTool, config: {lang}}}
+  });
+  await ejs.isReady; setTimeout(() => ready = true, 300);
+  if (!$('saved').hidden) showSaved();
+}
+async function showSaved() { const d = await ejs.save(); $('saved').textContent = JSON.stringify(d.blocks, null, 2); }
+$('saveBtn').onclick = async () => {
+  const pre = $('saved');
+  if (pre.hidden) { await showSaved(); pre.hidden = false; $('saveBtn').textContent = PAGE[lang].hide; }
+  else { pre.hidden = true; $('saveBtn').textContent = PAGE[lang].save; }
+};
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = PAGE[lang].copied; setTimeout(() => b.textContent = PAGE[lang].copy, 1500); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); }
+});
+
+function setLang(l) {
+  lang = l; try { localStorage.setItem('qutex-lang', l); } catch (e) {}
+  document.documentElement.lang = l;
+  const P = PAGE[l];
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = P[e.dataset.t]; });
+  if (!$('saved').hidden) $('saveBtn').textContent = P.hide;
+  document.querySelectorAll('.langs button').forEach(b => { b.classList.toggle('on', b.dataset.l === l); b.setAttribute('aria-pressed', b.dataset.l === l); });
+  $('help').innerHTML = strings(l).help.map(h => `<li>${h}</li>`).join('');
+  main.setLang(l);
+  makeEjs();
+}
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+setLang(lang);
+}
+</script>
+</body>
+</html>

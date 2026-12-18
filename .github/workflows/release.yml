@@ -1,0 +1,36 @@
+name: Publish to npm
+
+# Publishes the package when you publish a GitHub release (tag e.g. v0.1.0).
+# Needs a repository secret NPM_TOKEN (npm → Access Tokens → Granular, "Read and write").
+# Without the secret the job is skipped.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write   # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Tag matches package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm run build
+      - run: npm run test:unit
+      - name: Publish
+        if: env.NODE_AUTH_TOKEN != ''
+        run: npm publish --provenance --access public
+      - name: Skipped (no NPM_TOKEN secret)
+        if: env.NODE_AUTH_TOKEN == ''
+        run: echo "::notice::Add an NPM_TOKEN repository secret to publish to npm."

@@ -1,0 +1,39 @@
+{
+  "name": "qutex",
+  "version": "0.1.0",
+  "description": "Visual math editor that renders with KaTeX: click and type inside the rendered formula. Matrices, mhchem chemistry, LaTeX view, English/Azerbaijani/Russian UI, and an Editor.js block tool.",
+  "keywords": ["katex", "latex", "math", "math-editor", "formula", "equation", "wysiwyg", "mathquill", "mhchem", "chemistry", "editorjs", "editor.js", "azerbaijani", "russian"],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/qutex.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./types/index.d.ts",
+  "unpkg": "./dist/qutex.min.js",
+  "jsdelivr": "./dist/qutex.min.js",
+  "style": "./dist/qutex.css",
+  "exports": {
+    ".": {"types": "./types/index.d.ts", "import": "./dist/esm/index.js", "require": "./dist/qutex.cjs"},
+    "./editorjs": {"types": "./types/editorjs.d.ts", "import": "./dist/esm/editorjs.js", "require": "./dist/qutex-editorjs.cjs"},
+    "./style.css": "./dist/qutex.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "types", "src", "README.md", "LICENSE", "CHANGELOG.md"],
+  "sideEffects": ["*.css"],
+  "engines": {"node": ">=18"},
+  "peerDependencies": {"katex": ">=0.16.0"},
+  "devDependencies": {
+    "@editorjs/editorjs": "2.31.7",
+    "@editorjs/header": "2.8.9",
+    "esbuild": "0.28.2",
+    "katex": "0.16.11",
+    "playwright-core": "1.66.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test \"test/unit/*.test.mjs\"",
+    "test:browser": "node test/browser.test.cjs",
+    "prepublishOnly": "npm run build && npm run test:unit"
+  }
+}

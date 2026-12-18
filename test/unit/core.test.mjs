@@ -1,0 +1,77 @@
+// Unit tests for the parser, serializer, renderer and translations (node --test).
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import katex from 'katex';
+import 'katex/contrib/mhchem';
+import {setKatex} from '../../src/core/katex.js';
+import {parse} from '../../src/core/parser.js';
+import {ex} from '../../src/core/serializer.js';
+import {tagged} from '../../src/core/render.js';
+import {link} from '../../src/core/model.js';
+import {locales, strings, addLocale} from '../../src/i18n/index.js';
+import {PALETTE, TAB_KEYS} from '../../src/editor/palette.js';
+
+setKatex(katex);
+
+const ROUND_TRIP = [
+  'x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}',
+  'e^{i\\pi}+1=0',
+  '\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt{\\pi}',
+  '\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}',
+  '\\lim_{x\\to 0}\\frac{\\sin x}{x}=1',
+  'A^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d & -b \\\\ -c & a\\end{pmatrix}',
+  '|x|=\\begin{cases}x & x\\ge 0 \\\\ -x & x<0\\end{cases}',
+  'f(x)=x^2\\quad\\text{for all }x\\in\\mathbb{R}',
+  '\\left(\\frac{a}{b}\\right)^2\\xrightarrow[u]{o}\\overset{def}{=}',
+  '\\ce{Fe^{2+} <=> Fe^{3+} + e-}\\quad\\pu{123 kJ/mol}',
+  '\\sqrt[3]{x}+\\hat{y}+\\mathring{a}+\\textcolor{red}{z}',
+];
+
+test('LaTeX round-trips through the model unchanged (up to spaces)', () => {
+  for (const t of ROUND_TRIP) assert.equal(ex(parse(t)).replace(/\s+/g, ''), t.replace(/\s+/g, ''), t);
+});
+
+test('normalising braces single-token arguments', () => {
+  assert.equal(ex(parse('\\frac12')), '\\frac{1}{2}');
+  assert.equal(ex(parse('x^{2}')), 'x^2');
+});
+
+test('parser never throws on malformed input', () => {
+  for (const t of ['}', '\\left(', '\\begin{pmatrix}a&', '{{{', '\\frac', '^^', '\\unknowncommand{x}', '&&\\\\']) {
+    assert.doesNotThrow(() => ex(parse(t)), t);
+  }
+});
+
+test('tagged source renders with KaTeX and carries node ids', () => {
+  for (const t of ROUND_TRIP) {
+    const root = parse(t); link(root, null);
+    const html = katex.renderToString(tagged(root, {display: true, active: null, inside: () => false}), {trust: true, strict: false, displayMode: true});
+    assert.match(html, /data-nid="\d+"/, t);
+  }
+});
+
+test('every locale translates every English key', () => {
+  const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? keys(v, p + k + '.') : [p + k]);
+  const want = keys(locales.en);
+  for (const code of Object.keys(locales)) {
+    const have = new Set(keys(locales[code]));
+    assert.deepEqual(want.filter(k => !have.has(k)), [], `missing in ${code}`);
+    assert.equal(locales[code].help.length, locales.en.help.length, `help items in ${code}`);
+  }
+});
+
+test('every palette tab has a name in every locale', () => {
+  for (const code of Object.keys(locales)) for (const t of TAB_KEYS) assert.ok(locales[code].tabs[t], `${code}.tabs.${t}`);
+});
+
+test('palette LaTeX snippets parse', () => {
+  for (const t of TAB_KEYS) for (const k of PALETTE[t]) assert.doesNotThrow(() => parse(k.code), `${t}: ${k.code}`);
+});
+
+test('strings() falls back to English and handles region codes', () => {
+  assert.equal(strings('ru-RU').copy, locales.ru.copy);
+  assert.equal(strings('xx').copy, locales.en.copy);
+  addLocale('tr', {copy: 'LaTeX kopyala'});
+  assert.equal(strings('tr').copy, 'LaTeX kopyala');
+  assert.equal(strings('tr').apply, locales.en.apply);
+});

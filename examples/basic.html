@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuTeX — basic example</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px}pre{background:#f2f5f7;padding:12px;overflow-x:auto}</style>
+</head>
+<body>
+<h1>QuTeX — basic example</h1>
+<div id="formula"></div>
+<p>LaTeX:</p>
+<pre id="out"></pre>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+<!-- from npm: https://cdn.jsdelivr.net/npm/qutex@0.1/dist/qutex.min.js -->
+<script src="../dist/qutex.min.js"></script>
+<script>
+  const out = document.getElementById('out');
+  const editor = new QuTeX.QuTeXEditor(document.getElementById('formula'), {
+    latex: '\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}',
+    lang: 'en',
+    onChange: latex => { out.textContent = latex; }
+  });
+  out.textContent = editor.getLatex();
+</script>
+</body>
+</html>

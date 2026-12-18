@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuTeX — Editor.js example</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px}#editor{border:1px solid #d3dde3;padding:16px}pre{background:#f2f5f7;padding:12px;overflow-x:auto}</style>
+</head>
+<body>
+<h1>QuTeX in Editor.js</h1>
+<div id="editor"></div>
+<p><button id="save">Save</button></p>
+<pre id="out"></pre>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@2.31.7/dist/editorjs.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/header@2.8.9/dist/header.umd.js"></script>
+<!-- from npm: https://cdn.jsdelivr.net/npm/qutex@0.1/dist/qutex.min.js -->
+<script src="../dist/qutex.min.js"></script>
+<script>
+  const lang = 'ru';
+  const editor = new EditorJS({
+    holder: 'editor',
+    tools: {
+      header: Header,
+      formula: { class: QuTeX.FormulaTool, config: { lang } }
+    },
+    i18n: { messages: { toolNames: { Formula: QuTeX.FormulaTool.toolName(lang) } } },
+    data: { blocks: [
+      { type: 'header', data: { text: 'Formulas', level: 2 } },
+      { type: 'formula', data: { latex: 'E=mc^2', display: true } }
+    ] }
+  });
+  document.getElementById('save').onclick = async () => {
+    document.getElementById('out').textContent = JSON.stringify(await editor.save(), null, 2);
+  };
+</script>
+</body>
+</html>

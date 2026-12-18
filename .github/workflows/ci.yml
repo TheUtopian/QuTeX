@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Committed dist/ matches the source
+        run: git diff --exit-code -- dist || (echo "::error::dist/ is out of date — run 'npm run build' and commit it" && exit 1)
+      - run: npm run test:unit
+      - name: Browser tests (Chrome is preinstalled on ubuntu-latest)
+        run: npm run test:browser
+        env:
+          CHROME: /usr/bin/google-chrome
