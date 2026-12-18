@@ -750,8 +750,8 @@ var QuTeX = (() => {
     ],
     chemistry: [
       // boxes
-      chemBox("\\ce", "\\ce{H_2O}"),
-      chemBox("\\pu", "\\pu{kJ/mol}"),
+      chemBox("\\ce", "\\texttt{\\textbackslash ce\\{}\u25A1\\texttt{\\}}"),
+      chemBox("\\pu", "\\texttt{\\textbackslash pu\\{}\u25A1\\texttt{\\}}"),
       // reaction arrows
       chemK(" -> ", "\\ce{->}"),
       chemK(" <- ", "\\ce{<-}"),
@@ -800,8 +800,6 @@ var QuTeX = (() => {
       chemK(" | ", "\\ce{Zn | Zn^2+}"),
       chemK(" || ", "\\ce{A || B}"),
       chemK("1/2", "\\ce{1/2O2}"),
-      // common formulas
-      ...W2("H2O H2 O2 N2 CO2 NH3 CH4 H2SO4 NaCl H+ OH- H3O+").map((f) => chemK(f)),
       // units (\pu)
       unitK("\xB0C"),
       unitK("K"),

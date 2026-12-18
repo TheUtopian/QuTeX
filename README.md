@@ -182,7 +182,7 @@ When KaTeX's `mhchem` extension is loaded, you get the Chemistry section and `\c
 - **Bonds**: single, double and triple (`-`, `=`, `#`, as in `H-C#C-H`), wavy, dotted and dative (`\bond{->}`)
 - **Species**: charges, oxidation states (`Fe^{II}`), radicals, isotopes (`^{14}_{6}C`), electrons, neutrons, α and γ particles
 - **Notation**: states (`(aq)`, `(s)`…), precipitate and gas arrows, hydrates (`*`), complexes (`[…]`), cell diagrams (`|`, `||`)
-- **Units and formulas**: `\pu` units (°C, kJ mol⁻¹, mol L⁻¹…), common formulas, and thermodynamic symbols (ΔH°, K_a, pH, `[\ce{X}]`)
+- **Units and symbols**: `\pu` units (°C, kJ mol⁻¹, mol L⁻¹…) and thermodynamic symbols (ΔH°, K_a, pH, `[\ce{X}]`). Formulas themselves you type, e.g. `CO2`, `H2SO4`.
 
 KaTeX has no structural formulas (chemfig) or Lewis structures, so those aren't available.
 

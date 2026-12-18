@@ -46,7 +46,7 @@ export const PALETTE = {
     cmdK('\\operatorname', '\\operatorname{op}'), cmdK('\\text', '\\text{abc}'), cmdK('\\textbf', '\\textbf{abc}')],
   chemistry: [
     // boxes
-    chemBox('\\ce', '\\ce{H_2O}'), chemBox('\\pu', '\\pu{kJ/mol}'),
+    chemBox('\\ce', '\\texttt{\\textbackslash ce\\{}□\\texttt{\\}}'), chemBox('\\pu', '\\texttt{\\textbackslash pu\\{}□\\texttt{\\}}'),
     // reaction arrows
     chemK(' -> ', '\\ce{->}'), chemK(' <- ', '\\ce{<-}'), chemK(' <=> ', '\\ce{<=>}'), chemK(' <=>> ', '\\ce{<=>>}'), chemK(' <<=> ', '\\ce{<<=>}'),
     chemK(' <-> ', '\\ce{<->}'), chemK(' <--> ', '\\ce{<-->}'),
@@ -63,8 +63,6 @@ export const PALETTE = {
     // states, precipitate and gas, hydrates, complexes, cells, fractions
     chemK('(s)'), chemK('(l)'), chemK('(g)'), chemK('(aq)'), chemK(' v', '\\ce{A v}'), chemK(' ^', '\\ce{A ^}'),
     chemK('*', '\\ce{CuSO4*5H2O}'), chemK('[‸]', '\\ce{[Cu(NH3)4]^2+}'), chemK(' | ', '\\ce{Zn | Zn^2+}'), chemK(' || ', '\\ce{A || B}'), chemK('1/2', '\\ce{1/2O2}'),
-    // common formulas
-    ...W('H2O H2 O2 N2 CO2 NH3 CH4 H2SO4 NaCl H+ OH- H3O+').map(f => chemK(f)),
     // units (\pu)
     unitK('°C'), unitK('K'), unitK('kJ mol-1'), unitK('mol L-1'), unitK('kPa'), unitK('g mol-1'),
     // thermodynamics and equilibria (math, outside \ce)
