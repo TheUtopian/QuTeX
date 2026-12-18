@@ -89,6 +89,15 @@ test('every palette label and LaTeX snippet renders with KaTeX (+ mhchem)', () =
 
 test('chemistry section covers bonds, arrows, isotopes and units', () => {
   const codes = PALETTE.chemistry.map(k => k.code);
-  for (const want of ['\\ce{-}', '\\ce{=}', '\\ce{#}', '\\ce{\\bond{~}}', '\\ce{\\bond{->}}', '\\ce{ <=> }', '\\ce{ <-> }', '\\ce{^{‸}_{}}', '\\pu{kJ mol-1}'])
+  for (const want of ['\\ce{-}', '\\ce{=}', '\\ce{#}', '\\ce{\\bond{~}}', '\\ce{\\bond{->}}', '\\ce{ <=> }', '\\ce{ <-> }', '\\ce{^{4}_{2}He}', '\\pu{kJ mol-1}'])
     assert.ok(codes.includes(want), want);
+});
+
+test('chemistry section has no keys that duplicate other keys or are typed more easily', () => {
+  const codes = PALETTE.chemistry.map(k => k.code);
+  const gone = ['\\ce{(s)}', '\\ce{(l)}', '\\ce{(g)}', '\\ce{(aq)}', '\\ce{^{2+}}', '\\ce{^{3-}}', '\\ce{^{‸}_{}}', '\\ce{^{1}_{0}n}', '[\\ce{‸}]', '\\rightleftharpoons ', '\\xrightarrow{}'];
+  for (const code of gone) assert.ok(!codes.includes(code), 'should be removed: ' + code);
+  // the arrows live in the Arrows section
+  const arrows = PALETTE.arrows.map(k => k.code);
+  assert.ok(arrows.includes('\\rightleftharpoons ') && arrows.includes('\\xrightarrow{}'), 'Arrows keeps rightleftharpoons and xrightarrow');
 });

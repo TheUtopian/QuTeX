@@ -777,20 +777,12 @@ var PALETTE = {
     chemK("_\u2038", "\\ce{X_n}"),
     chemK("^+", "\\ce{X^+}"),
     chemK("^-", "\\ce{X^-}"),
-    chemK("^{2+}", "\\ce{X^{2+}}"),
-    chemK("^{3-}", "\\ce{X^{3-}}"),
     chemK("^{\u2038}", "\\ce{Fe^{II}}"),
     chemK("^{.}", "\\ce{X^{.}}"),
-    chemK("^{\u2038}_{}", "\\ce{^{14}_{6}C}"),
     chemK("e-", "\\ce{e-}"),
-    chemK("^{1}_{0}n", "\\ce{^{1}_{0}n}"),
     chemK("^{4}_{2}He", "\\ce{^{4}_{2}He}"),
     chemK("$\\gamma$", "\\ce{$\\gamma$}"),
-    // states, precipitate and gas, hydrates, complexes, cells, fractions
-    chemK("(s)"),
-    chemK("(l)"),
-    chemK("(g)"),
-    chemK("(aq)"),
+    // precipitate and gas, hydrates, complexes, cells, fractions
     chemK(" v", "\\ce{A v}"),
     chemK(" ^", "\\ce{A ^}"),
     chemK("*", "\\ce{A*B}"),
@@ -811,10 +803,7 @@ var PALETTE = {
     latexK("K_{eq}"),
     latexK("K_a"),
     latexK("\\mathrm{p}K_a"),
-    latexK("\\mathrm{pH}"),
-    latexK("[\\ce{\u2038}]", "[\\ce{X}]"),
-    symK("\\rightleftharpoons"),
-    cmdK("\\xrightarrow")
+    latexK("\\mathrm{pH}")
   ],
   matrix: W2("matrix pmatrix bmatrix vmatrix Bmatrix cases aligned").map(envK)
 };

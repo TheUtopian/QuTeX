@@ -57,17 +57,16 @@ export const PALETTE = {
     chemK('\\bond{~}', '\\ce{A\\bond{~}B}'), chemK('\\bond{~-}', '\\ce{A\\bond{~-}B}'), chemK('\\bond{~=}', '\\ce{A\\bond{~=}B}'),
     chemK('\\bond{...}', '\\ce{A\\bond{...}B}'), chemK('\\bond{->}', '\\ce{A\\bond{->}B}'), chemK('\\bond{<-}', '\\ce{A\\bond{<-}B}'),
     // counts, charges, oxidation states, radicals, isotopes
-    chemK('_‸', '\\ce{X_n}'), chemK('^+', '\\ce{X^+}'), chemK('^-', '\\ce{X^-}'), chemK('^{2+}', '\\ce{X^{2+}}'), chemK('^{3-}', '\\ce{X^{3-}}'),
-    chemK('^{‸}', '\\ce{Fe^{II}}'), chemK('^{.}', '\\ce{X^{.}}'), chemK('^{‸}_{}', '\\ce{^{14}_{6}C}'),
-    chemK('e-', '\\ce{e-}'), chemK('^{1}_{0}n', '\\ce{^{1}_{0}n}'), chemK('^{4}_{2}He', '\\ce{^{4}_{2}He}'), chemK('$\\gamma$', '\\ce{$\\gamma$}'),
-    // states, precipitate and gas, hydrates, complexes, cells, fractions
-    chemK('(s)'), chemK('(l)'), chemK('(g)'), chemK('(aq)'), chemK(' v', '\\ce{A v}'), chemK(' ^', '\\ce{A ^}'),
+    chemK('_‸', '\\ce{X_n}'), chemK('^+', '\\ce{X^+}'), chemK('^-', '\\ce{X^-}'),
+    chemK('^{‸}', '\\ce{Fe^{II}}'), chemK('^{.}', '\\ce{X^{.}}'),
+    chemK('e-', '\\ce{e-}'), chemK('^{4}_{2}He', '\\ce{^{4}_{2}He}'), chemK('$\\gamma$', '\\ce{$\\gamma$}'),
+    // precipitate and gas, hydrates, complexes, cells, fractions
+    chemK(' v', '\\ce{A v}'), chemK(' ^', '\\ce{A ^}'),
     chemK('*', '\\ce{A*B}'), chemK('[‸]', '\\ce{[H3]}'), chemK(' | ', '\\ce{Zn | Zn^2+}'), chemK(' || ', '\\ce{A || B}'), chemK('1/2', '\\ce{1/2O2}'),
     // units (\pu)
     unitK('°C'), unitK('K'), unitK('kJ mol-1'), unitK('mol L-1'), unitK('kPa'), unitK('g mol-1'),
     // thermodynamics and equilibria (math, outside \ce)
-    latexK('\\Delta H^\\circ'), latexK('\\Delta G^\\circ'), latexK('K_{eq}'), latexK('K_a'), latexK('\\mathrm{p}K_a'), latexK('\\mathrm{pH}'), latexK('[\\ce{‸}]', '[\\ce{X}]'),
-    symK('\\rightleftharpoons'), cmdK('\\xrightarrow')
+    latexK('\\Delta H^\\circ'), latexK('\\Delta G^\\circ'), latexK('K_{eq}'), latexK('K_a'), latexK('\\mathrm{p}K_a'), latexK('\\mathrm{pH}')
   ],
   matrix: W('matrix pmatrix bmatrix vmatrix Bmatrix cases aligned').map(envK)
 };

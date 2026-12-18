@@ -180,9 +180,9 @@ When KaTeX's `mhchem` extension is loaded, you get the Chemistry section and `\c
 
 - **Reaction arrows**: `->`, `<=>`, `<=>>`, `<-->`, and arrows with text above or below (`->[Pd]`, `->[Δ]`, `->[hν]`)
 - **Bonds**: single, double and triple (`-`, `=`, `#`, as in `H-C#C-H`), wavy, dotted and dative (`\bond{->}`)
-- **Species**: charges, oxidation states (`Fe^{II}`), radicals, isotopes (`^{14}_{6}C`), electrons, neutrons, α and γ particles
-- **Notation**: states (`(aq)`, `(s)`…), precipitate and gas arrows, hydrates (`*`), complexes (`[…]`), cell diagrams (`|`, `||`)
-- **Units and symbols**: `\pu` units (°C, kJ mol⁻¹, mol L⁻¹…) and thermodynamic symbols (ΔH°, K_a, pH, `[\ce{X}]`). Formulas themselves you type, e.g. `CO2`, `H2SO4`.
+- **Species**: charges (`^+`, `^-`), oxidation states (`Fe^{II}`), radicals, electrons, α (`^{4}_{2}He`) and γ particles
+- **Notation**: precipitate and gas arrows, hydrates (`*`), complexes (`[…]`), cell diagrams (`|`, `||`)
+- **Units and symbols**: `\pu` units (°C, kJ mol⁻¹, mol L⁻¹…) and thermodynamic symbols (ΔH°, K_a, pH). Formulas, states and other isotopes you type, e.g. `CO2`, `H2SO4`, `(aq)`, `^{14}_{6}C`.
 
 KaTeX has no structural formulas (chemfig) or Lewis structures, so those aren't available.
 
