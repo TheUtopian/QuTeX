@@ -176,7 +176,15 @@ To add one to the project itself, copy `en.js`, translate it and register it in 
 
 ## Chemistry
 
-When KaTeX's `mhchem` extension is loaded, you get the Chemistry tab and `\ce{}` / `\pu{}` boxes.
+When KaTeX's `mhchem` extension is loaded, you get the Chemistry section and `\ce{}` / `\pu{}` boxes. The section has keys for:
+
+- **Reaction arrows**: `->`, `<=>`, `<=>>`, `<-->`, and arrows with text above or below (`->[Pd]`, `->[Δ]`, `->[hν]`)
+- **Bonds**: single, double and triple (`-`, `=`, `#`, as in `H-C#C-H`), wavy, dotted and dative (`\bond{->}`)
+- **Species**: charges, oxidation states (`Fe^{II}`), radicals, isotopes (`^{14}_{6}C`), electrons, neutrons, α and γ particles
+- **Notation**: states (`(aq)`, `(s)`…), precipitate and gas arrows, hydrates (`*`), complexes (`[…]`), cell diagrams (`|`, `||`)
+- **Units and formulas**: `\pu` units (°C, kJ mol⁻¹, mol L⁻¹…), common formulas, and thermodynamic symbols (ΔH°, K_a, pH, `[\ce{X}]`)
+
+KaTeX has no structural formulas (chemfig) or Lewis structures, so those aren't available.
 
 mhchem reads its argument as a single block, so you can't edit a reaction symbol by symbol. While the caret is inside a chemistry box you edit its mhchem code (`2H2 + O2 -> 2H2O`), with a live preview underneath. When the caret leaves the box, the rendered reaction is shown.
 

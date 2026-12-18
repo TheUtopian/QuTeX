@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Chemistry section expanded (all keys checked to render in KaTeX + mhchem):
+  - **bonds**: single `-`, double `=`, triple `#`, plus `\bond{~}`, `\bond{~-}`, `\bond{~=}`, `\bond{...}` and dative `\bond{->}` / `\bond{<-}`;
+  - **arrows**: `<=>>`, `<<=>`, `<-->`, and arrows with text above / above-and-below (`->[…]`, `->[…][…]`), light `->[hν]`;
+  - **species**: oxidation states (`Fe^{II}`), radicals (`X^{.}`), isotopes (`^{14}_{6}C`), electron, neutron, α and γ particles, charges `^+ ^- ^{2+} ^{3-}`;
+  - **notation**: complexes `[…]`, cell diagrams `|` and `||`, fractions `1/2`, more common formulas;
+  - **units** (`\pu`): °C, K, kJ mol⁻¹, mol L⁻¹, kPa, g mol⁻¹;
+  - **thermodynamics**: ΔH°, ΔG°, K_eq, K_a, pK_a, pH, concentration `[\ce{…}]`.
+  Templates put the cursor in the right place (inside `->[…]`, the isotope mass number, the complex brackets).
+- Palette keys with long labels widen to two or more columns instead of being clipped.
 - Palette sections are toggle buttons instead of tabs. Several can be open at once, and the buttons wrap on narrow screens. New options `sections` and `open`; new methods `getOpenSections()`, `setOpenSections()` and `toggleSection()`. `tabs` still works as an alias for `sections`.
 - Toolbar buttons sit edge to edge, sharing borders, with no gaps.
 - Removed the move (← → ↑ ↓), next-box, delete and “edit as LaTeX” buttons; Undo, Redo and Clear moved to the top bar next to the size buttons. Keyboard shortcuts and double-click editing still work.

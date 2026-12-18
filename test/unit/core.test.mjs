@@ -75,3 +75,20 @@ test('strings() falls back to English and handles region codes', () => {
   assert.equal(strings('tr').copied, 'LaTeX olarak kopyalandı');
   assert.equal(strings('tr').apply, locales.en.apply);
 });
+
+test('every palette label and LaTeX snippet renders with KaTeX (+ mhchem)', () => {
+  const box = '\\textcolor{#8aa3b3}{\\square}';
+  const bad = [];
+  for (const t of SECTION_KEYS) for (const k of PALETTE[t]) {
+    for (const [what, src] of [['label', k.label.replaceAll('□', box)], ['code', k.code.replace('‸', '')]]) {
+      try { katex.renderToString(src, {throwOnError: true, trust: true, strict: false}); } catch (e) { bad.push(`${t} ${what}: ${src} — ${e.message.slice(0, 60)}`); }
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('chemistry section covers bonds, arrows, isotopes and units', () => {
+  const codes = PALETTE.chemistry.map(k => k.code);
+  for (const want of ['\\ce{-}', '\\ce{=}', '\\ce{#}', '\\ce{\\bond{~}}', '\\ce{\\bond{->}}', '\\ce{ <=> }', '\\ce{ <-> }', '\\ce{^{‸}_{}}', '\\pu{kJ mol-1}'])
+    assert.ok(codes.includes(want), want);
+});

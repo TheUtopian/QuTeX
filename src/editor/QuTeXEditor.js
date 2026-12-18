@@ -522,7 +522,7 @@ function setup(api, host, o) {
   on(R, 'pointerdown', e => { if (!isField(e.target) && !surf.contains(e.target) && !(e.target.closest && e.target.closest('.qutex-box'))) e.preventDefault(); });
 
   /* active state (toolbar: 'focus') */
-  on(R, 'focusin', () => { if (!R.classList.contains('qutex-active')) { R.classList.add('qutex-active'); requestAnimationFrame(draw); o.onFocus && o.onFocus(api); } });
+  on(R, 'focusin', () => { if (!R.classList.contains('qutex-active')) { R.classList.add('qutex-active'); requestAnimationFrame(() => { draw(); fitKeys(); }); o.onFocus && o.onFocus(api); } });
   on(R, 'focusout', () => setTimeout(() => {
     if (!R.contains(document.activeElement) && !dlg.classList.contains('show')) { R.classList.remove('qutex-active'); if (hasEntry()) act(commitAllEntries, 'nav'); o.onBlur && o.onBlur(api); }
   }));
@@ -553,9 +553,10 @@ function setup(api, host, o) {
     const a = code.selectionStart, b = code.selectionEnd, before = code.value.slice(0, a);
     if (chemFrag != null && insideCe(before)) snip = chemFrag;
     if (/^[a-zA-Z]/.test(snip) && /\\[a-zA-Z]+$/.test(before)) snip = ' ' + snip;
+    const mark = snip.indexOf('‸'); snip = snip.replace('‸', '');
     code.setRangeText(snip, a, b, 'end');
-    const hole = snip.search(/\{\}|\[\]/);
-    if (hole >= 0) { const p = a + hole + 1; code.setSelectionRange(p, p); }
+    const hole = mark >= 0 ? mark : snip.search(/\{\}|\[\]/) + 1;
+    if (hole > 0 || mark === 0) { const p = a + hole; code.setSelectionRange(p, p); }
     syncCode();
   }
   function setView(v, silent) {
@@ -581,10 +582,17 @@ function setup(api, host, o) {
   q('.qutex-grp').querySelectorAll('button').forEach(b => on(b, 'pointerdown', e => e.preventDefault()));
 
   /* ---------- palette actions (see palette.js) ---------- */
+  // insert chem characters at the caret; ‸ in `frag` marks where the caret ends up
+  function chemChars(frag) {
+    const at = frag.indexOf('‸'), chars = [...frag.replace('‸', '')];
+    ins(...chars.map(tch));
+    if (at >= 0) caret.i -= chars.length - [...frag.slice(0, at)].length;
+  }
   function newChem(name, frag) {
     ensureMath(); takeSel();
-    const n = makeCmd(name); n.args[0].nodes.push(...[...frag].map(tch));
-    caret.row.nodes.splice(caret.i, 0, n); L(); caret = {row: n.args[0], i: n.args[0].nodes.length};
+    const n = makeCmd(name);
+    caret.row.nodes.splice(caret.i, 0, n); L(); caret = {row: n.args[0], i: 0};
+    chemChars(frag);
   }
   const beforeSel = () => { if (hasSel()) { caret.i = selRange()[0]; anchor = null; } };
   const ops = {
@@ -601,7 +609,16 @@ function setup(api, host, o) {
     func: l => { ensureMath(); beforeSel(); ins(sym(l, 'mop')); },
     env: name => insertStruct(makeEnv(name)),
     chemBox: name => { if (caret.row.mode === 'chem') moveOut(); newChem(name, ''); },
-    chem: frag => { if (caret.row.mode === 'chem') ins(...[...frag].map(tch)); else newChem('\\ce', frag); }
+    chem: (frag, box = '\\ce') => { if (caret.row.mode === 'chem') chemChars(frag); else newChem(box, frag); },
+    latex: code => {
+      ensureMath();
+      const at = code.indexOf('‸'), nodes = parse(code.replace('‸', '')).nodes;
+      ins(...nodes);
+      if (at >= 0) {   // put the caret inside the first chemistry box or empty slot of what was inserted
+        const n = nodes.find(x => x.t === 'cmd'); const r = n && n.args[0];
+        if (r) caret = {row: r, i: 0};
+      }
+    }
   };
   const PAL = PALETTE;
   const box = '\\textcolor{#8aa3b3}{\\square}';
@@ -633,7 +650,16 @@ function setup(api, host, o) {
     [...secbar.children].forEach(b => { const on = open.has(b.dataset.s); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     panes.replaceChildren(...list.map(pane));
     panes.classList.toggle('multi', list.length > 1);
+    requestAnimationFrame(fitKeys);
     panes.querySelectorAll('.qutex-pane').forEach(p => p.firstChild.textContent = T.sections[p.dataset.s]);
+  }
+  // keys whose label doesn't fit take two or more columns (measured once each, when visible)
+  function fitKeys() {
+    panes.querySelectorAll('.qutex-keys .qutex-k:not([data-fit])').forEach(b => {
+      if (!b.clientWidth) return;
+      b.dataset.fit = '1';
+      for (let n = 2; n <= 4 && b.scrollWidth > b.clientWidth + 1; n++) b.style.gridColumn = `span ${n}`;
+    });
   }
   function toggleSection(t, force) { const on = force ?? !open.has(t); if (on) open.add(t); else open.delete(t); showSections(); }
   secList.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.dataset.s = t; b.addEventListener('pointerdown', e => e.preventDefault()); b.onclick = () => toggleSection(t); secbar.append(b); });

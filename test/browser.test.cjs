@@ -126,6 +126,20 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   // mobile
   await pg.setViewportSize({width: 390, height: 844}); await pg.waitForTimeout(300);
   await pg.screenshot({path: 'test/mobile.png', fullPage: false});
+  // chemistry: build H-C#C-H with the bond keys, and a templated arrow
+  await pg.setViewportSize({width: 1100, height: 1000});
+  await pg.goto('file://' + path.join(ROOT, 'demo/index.html')); await pg.waitForTimeout(800);
+  const M = '#main .qutex';
+  await pg.click(M + ' .qutex-surface'); await pg.keyboard.press('Control+a'); await pg.keyboard.press('Backspace');
+  await pg.click(M + ' .qutex-secbar [data-s=chemistry]');
+  const chemKey = t => pg.click(`${M} .qutex-pane[data-s=chemistry] .qutex-k[title="${t}"]`);
+  await pg.click(`${M} .qutex-pane[data-s=chemistry] .qutex-k >> nth=0`);
+  await pg.keyboard.type('H'); await chemKey('ce C-C'); await pg.keyboard.type('C'); await chemKey('ce C#C'); await pg.keyboard.type('C'); await chemKey('ce C-C'); await pg.keyboard.type('H');
+  await chemKey('ce ->[$ $][$ $]'); await pg.keyboard.type('Pd');
+  const chemTex = await pg.evaluate(() => document.querySelector('#main .qutex-code').value);
+  const clipped = await pg.evaluate(() => [...document.querySelectorAll('#main .qutex-pane[data-s=chemistry] .qutex-k')].filter(b => b.scrollWidth > b.clientWidth + 1).length);
+  ok(clipped === 0, 'no clipped chemistry key labels (' + clipped + ')');
+  ok(chemTex === '\\ce{H-C#C-H ->[Pd][] }', 'bond keys and arrow template: ' + chemTex);
   ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
   // example pages
   for (const [file, sel] of [['examples/basic.html', '.qutex'], ['examples/editorjs.html', '#editor .qutex']]) {

@@ -428,7 +428,7 @@ var en_default = {
     "In a matrix: <kbd>&amp;</kbd> next cell, <kbd>Enter</kbd> new row",
     "<kbd>Shift</kbd>+arrows or drag to select; adding a structure wraps the selection",
     "Double-click any piece to edit that part as LaTeX",
-    "<b>Chemistry</b> boxes use mhchem, e.g. <kbd>2H2 + O2 -&gt; 2H2O</kbd>. You see the code while inside the box and the rendered reaction when you leave",
+    "<b>Chemistry</b> boxes use mhchem, e.g. <kbd>2H2 + O2 -&gt; 2H2O</kbd>; bonds are <kbd>-</kbd> <kbd>=</kbd> <kbd>#</kbd>, as in <kbd>H-C#C-H</kbd>. You see the code while inside the box and the rendered result when you leave",
     "Copy and paste use LaTeX, so you can paste formulas from anywhere",
     "Anything KaTeX supports but the editor doesn\u2019t model stays as an editable LaTeX chip"
   ]
@@ -473,7 +473,7 @@ var az_default = {
     "Matrisd\u0259: <kbd>&amp;</kbd> n\xF6vb\u0259ti xana, <kbd>Enter</kbd> yeni s\u0259tir",
     "Se\xE7m\u0259k \xFC\xE7\xFCn <kbd>Shift</kbd>+oxlar v\u0259 ya si\xE7anla dart\u0131n; \u0259lav\u0259 edil\u0259n struktur se\xE7imi \xF6z i\xE7in\u0259 al\u0131r",
     "\u0130st\u0259nil\u0259n hiss\u0259ni LaTeX kimi redakt\u0259 etm\u0259k \xFC\xE7\xFCn onun \xFCz\u0259rin\u0259 iki d\u0259f\u0259 klikl\u0259yin",
-    "<b>Kimya</b> xanalar\u0131 mhchem sintaksisind\u0259n istifad\u0259 edir, m\u0259s\u0259l\u0259n, <kbd>2H2 + O2 -&gt; 2H2O</kbd>. Xanan\u0131n i\xE7ind\u0259 kodu, \xE7\u0131xanda is\u0259 haz\u0131r reaksiyan\u0131 g\xF6r\xFCrs\xFCn\xFCz",
+    "<b>Kimya</b> xanalar\u0131 mhchem sintaksisind\u0259n istifad\u0259 edir, m\u0259s\u0259l\u0259n, <kbd>2H2 + O2 -&gt; 2H2O</kbd>; rabit\u0259l\u0259r <kbd>-</kbd> <kbd>=</kbd> <kbd>#</kbd> il\u0259 yaz\u0131l\u0131r, m\u0259s\u0259l\u0259n, <kbd>H-C#C-H</kbd>. Xanan\u0131n i\xE7ind\u0259 kodu, \xE7\u0131xanda is\u0259 haz\u0131r n\u0259tic\u0259ni g\xF6r\xFCrs\xFCn\xFCz",
     "Kopyalama v\u0259 yap\u0131\u015Fd\u0131rma LaTeX il\u0259 i\u015Fl\u0259yir, ona g\xF6r\u0259 ist\u0259nil\u0259n yerd\u0259n d\xFCstur yap\u0131\u015Fd\u0131ra bil\u0259rsiniz",
     "KaTeX-in d\u0259st\u0259kl\u0259diyi, amma redaktorun ayr\u0131ca modell\u0259\u015Fdirm\u0259diyi h\u0259r \u015Fey redakt\u0259 edil\u0259 bil\u0259n LaTeX par\xE7as\u0131 kimi qal\u0131r"
   ]
@@ -518,7 +518,7 @@ var ru_default = {
     "\u0412 \u043C\u0430\u0442\u0440\u0438\u0446\u0435: <kbd>&amp;</kbd> \u2014 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0430\u044F \u044F\u0447\u0435\u0439\u043A\u0430, <kbd>Enter</kbd> \u2014 \u043D\u043E\u0432\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430",
     "<kbd>Shift</kbd>+\u0441\u0442\u0440\u0435\u043B\u043A\u0438 \u0438\u043B\u0438 \u043F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u0435 \u043C\u044B\u0448\u044C\u044E \u0432\u044B\u0434\u0435\u043B\u044F\u044E\u0442; \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043D\u0430\u044F \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u043E\u0431\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u0442 \u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
     "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u0449\u0435\u043B\u0447\u043E\u043A \u043F\u043E \u043B\u044E\u0431\u043E\u0439 \u0447\u0430\u0441\u0442\u0438 \u2014 \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u044D\u0442\u0443 \u0447\u0430\u0441\u0442\u044C \u043A\u0430\u043A LaTeX",
-    "\u041F\u043E\u043B\u044F <b>\u0445\u0438\u043C\u0438\u0438</b> \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u044E\u0442 \u0441\u0438\u043D\u0442\u0430\u043A\u0441\u0438\u0441 mhchem, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 <kbd>2H2 + O2 -&gt; 2H2O</kbd>. \u0412\u043D\u0443\u0442\u0440\u0438 \u043F\u043E\u043B\u044F \u0432\u0438\u0434\u0435\u043D \u043A\u043E\u0434, \u043F\u043E\u0441\u043B\u0435 \u0432\u044B\u0445\u043E\u0434\u0430 \u2014 \u0433\u043E\u0442\u043E\u0432\u0430\u044F \u0440\u0435\u0430\u043A\u0446\u0438\u044F",
+    "\u041F\u043E\u043B\u044F <b>\u0445\u0438\u043C\u0438\u0438</b> \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u044E\u0442 \u0441\u0438\u043D\u0442\u0430\u043A\u0441\u0438\u0441 mhchem, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 <kbd>2H2 + O2 -&gt; 2H2O</kbd>; \u0441\u0432\u044F\u0437\u0438 \u043E\u0431\u043E\u0437\u043D\u0430\u0447\u0430\u044E\u0442\u0441\u044F <kbd>-</kbd> <kbd>=</kbd> <kbd>#</kbd>, \u043A\u0430\u043A \u0432 <kbd>H-C#C-H</kbd>. \u0412\u043D\u0443\u0442\u0440\u0438 \u043F\u043E\u043B\u044F \u0432\u0438\u0434\u0435\u043D \u043A\u043E\u0434, \u043F\u043E\u0441\u043B\u0435 \u0432\u044B\u0445\u043E\u0434\u0430 \u2014 \u0433\u043E\u0442\u043E\u0432\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442",
     "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0438 \u0432\u0441\u0442\u0430\u0432\u043A\u0430 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442 \u0447\u0435\u0440\u0435\u0437 LaTeX, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0444\u043E\u0440\u043C\u0443\u043B\u044B \u043C\u043E\u0436\u043D\u043E \u0432\u0441\u0442\u0430\u0432\u043B\u044F\u0442\u044C \u043E\u0442\u043A\u0443\u0434\u0430 \u0443\u0433\u043E\u0434\u043D\u043E",
     "\u0412\u0441\u0451, \u0447\u0442\u043E \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 KaTeX, \u043D\u043E \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u043D\u0435 \u043C\u043E\u0434\u0435\u043B\u0438\u0440\u0443\u0435\u0442 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E, \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u0443\u0435\u043C\u044B\u043C \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442\u043E\u043C LaTeX"
   ]
@@ -551,7 +551,9 @@ var bigK = (l, sup) => key(`${l}_{\u25A1}${sup ? "^{\u25A1}" : ""}`, (o) => o.bi
 var fnK = (l) => key(l, (o) => o.func(l), l + " ");
 var envK = (env) => key(`\\begin{${env}}\u25A1&\u25A1\\\\\u25A1&\u25A1\\end{${env}}`, (o) => o.env(env), `\\begin{${env}}{} & \\\\ & \\end{${env}}`);
 var chemBox = (name, label) => key(label, (o) => o.chemBox(name), name + "{}");
-var chemK = (frag, label = `\\ce{${frag}}`) => key(label, (o) => o.chem(frag), `\\ce{${frag}}`, frag);
+var chemK = (frag, label = `\\ce{${frag.replace("\u2038", "")}}`, box = "\\ce") => key(label, (o) => o.chem(frag, box), `${box}{${frag}}`, frag);
+var unitK = (frag, label = `\\pu{${frag}}`) => chemK(frag, label, "\\pu");
+var latexK = (code, label = code) => key(label, (o) => o.latex(code), code);
 var PALETTE = {
   basic: [
     cmdK("\\frac", "\\frac{\u25A1}{\u25A1}"),
@@ -588,32 +590,74 @@ var PALETTE = {
     cmdK("\\textbf", "\\textbf{abc}")
   ],
   chemistry: [
+    // boxes
     chemBox("\\ce", "\\ce{H_2O}"),
     chemBox("\\pu", "\\pu{kJ/mol}"),
+    // reaction arrows
     chemK(" -> ", "\\ce{->}"),
-    chemK(" <=> ", "\\ce{<=>}"),
     chemK(" <- ", "\\ce{<-}"),
-    chemK(" <-> ", "\\ce{<->}"),
+    chemK(" <=> ", "\\ce{<=>}"),
     chemK(" <=>> ", "\\ce{<=>>}"),
+    chemK(" <<=> ", "\\ce{<<=>}"),
+    chemK(" <-> ", "\\ce{<->}"),
+    chemK(" <--> ", "\\ce{<-->}"),
+    chemK(" ->[\u2038] ", "\\ce{->[$\u25A1$]}"),
+    chemK(" ->[\u2038][] ", "\\ce{->[$\u25A1$][$\u25A1$]}"),
     chemK(" ->[\\Delta] ", "\\ce{->[\\Delta]}"),
+    chemK(" ->[$h\\nu$] ", "\\ce{->[$h\\nu$]}"),
     chemK(" + ", "\\ce{A + B}"),
-    chemK("_2", "\\ce{X_2}"),
-    chemK("^{2+}", "\\ce{X^{2+}}"),
+    // bonds
+    chemK("-", "\\ce{C-C}"),
+    chemK("=", "\\ce{C=C}"),
+    chemK("#", "\\ce{C#C}"),
+    chemK("\\bond{~}", "\\ce{A\\bond{~}B}"),
+    chemK("\\bond{~-}", "\\ce{A\\bond{~-}B}"),
+    chemK("\\bond{~=}", "\\ce{A\\bond{~=}B}"),
+    chemK("\\bond{...}", "\\ce{A\\bond{...}B}"),
+    chemK("\\bond{->}", "\\ce{A\\bond{->}B}"),
+    chemK("\\bond{<-}", "\\ce{A\\bond{<-}B}"),
+    // counts, charges, oxidation states, radicals, isotopes
+    chemK("_\u2038", "\\ce{X_n}"),
+    chemK("^+", "\\ce{X^+}"),
     chemK("^-", "\\ce{X^-}"),
-    chemK("e-"),
-    chemK("(aq)"),
+    chemK("^{2+}", "\\ce{X^{2+}}"),
+    chemK("^{3-}", "\\ce{X^{3-}}"),
+    chemK("^{\u2038}", "\\ce{Fe^{II}}"),
+    chemK("^{.}", "\\ce{X^{.}}"),
+    chemK("^{\u2038}_{}", "\\ce{^{14}_{6}C}"),
+    chemK("e-", "\\ce{e-}"),
+    chemK("^{1}_{0}n", "\\ce{^{1}_{0}n}"),
+    chemK("^{4}_{2}He", "\\ce{^{4}_{2}He}"),
+    chemK("$\\gamma$", "\\ce{$\\gamma$}"),
+    // states, precipitate and gas, hydrates, complexes, cells, fractions
     chemK("(s)"),
     chemK("(l)"),
     chemK("(g)"),
+    chemK("(aq)"),
     chemK(" v", "\\ce{A v}"),
     chemK(" ^", "\\ce{A ^}"),
     chemK("*", "\\ce{CuSO4*5H2O}"),
-    chemK("$\\Delta H$", "\\Delta H"),
-    chemK("H2O"),
-    chemK("CO2"),
-    chemK("H+"),
-    chemK("OH-"),
-    chemK("NaCl"),
+    chemK("[\u2038]", "\\ce{[Cu(NH3)4]^2+}"),
+    chemK(" | ", "\\ce{Zn | Zn^2+}"),
+    chemK(" || ", "\\ce{A || B}"),
+    chemK("1/2", "\\ce{1/2O2}"),
+    // common formulas
+    ...W2("H2O H2 O2 N2 CO2 NH3 CH4 H2SO4 NaCl H+ OH- H3O+").map((f) => chemK(f)),
+    // units (\pu)
+    unitK("\xB0C"),
+    unitK("K"),
+    unitK("kJ mol-1"),
+    unitK("mol L-1"),
+    unitK("kPa"),
+    unitK("g mol-1"),
+    // thermodynamics and equilibria (math, outside \ce)
+    latexK("\\Delta H^\\circ"),
+    latexK("\\Delta G^\\circ"),
+    latexK("K_{eq}"),
+    latexK("K_a"),
+    latexK("\\mathrm{p}K_a"),
+    latexK("\\mathrm{pH}"),
+    latexK("[\\ce{\u2038}]", "[\\ce{X}]"),
     symK("\\rightleftharpoons"),
     cmdK("\\xrightarrow")
   ],
@@ -1792,7 +1836,10 @@ function setup(api, host, o) {
   on(R, "focusin", () => {
     if (!R.classList.contains("qutex-active")) {
       R.classList.add("qutex-active");
-      requestAnimationFrame(draw);
+      requestAnimationFrame(() => {
+        draw();
+        fitKeys();
+      });
       o.onFocus && o.onFocus(api);
     }
   });
@@ -1874,10 +1921,12 @@ function setup(api, host, o) {
     const a = code.selectionStart, b = code.selectionEnd, before = code.value.slice(0, a);
     if (chemFrag != null && insideCe(before)) snip = chemFrag;
     if (/^[a-zA-Z]/.test(snip) && /\\[a-zA-Z]+$/.test(before)) snip = " " + snip;
+    const mark = snip.indexOf("\u2038");
+    snip = snip.replace("\u2038", "");
     code.setRangeText(snip, a, b, "end");
-    const hole = snip.search(/\{\}|\[\]/);
-    if (hole >= 0) {
-      const p = a + hole + 1;
+    const hole = mark >= 0 ? mark : snip.search(/\{\}|\[\]/) + 1;
+    if (hole > 0 || mark === 0) {
+      const p = a + hole;
       code.setSelectionRange(p, p);
     }
     syncCode();
@@ -1934,14 +1983,19 @@ function setup(api, host, o) {
     }
   });
   q(".qutex-grp").querySelectorAll("button").forEach((b) => on(b, "pointerdown", (e) => e.preventDefault()));
+  function chemChars(frag) {
+    const at = frag.indexOf("\u2038"), chars = [...frag.replace("\u2038", "")];
+    ins(...chars.map(tch));
+    if (at >= 0) caret.i -= chars.length - [...frag.slice(0, at)].length;
+  }
   function newChem(name, frag) {
     ensureMath();
     takeSel();
     const n = makeCmd(name);
-    n.args[0].nodes.push(...[...frag].map(tch));
     caret.row.nodes.splice(caret.i, 0, n);
     L();
-    caret = { row: n.args[0], i: n.args[0].nodes.length };
+    caret = { row: n.args[0], i: 0 };
+    chemChars(frag);
   }
   const beforeSel = () => {
     if (hasSel()) {
@@ -1981,9 +2035,19 @@ function setup(api, host, o) {
       if (caret.row.mode === "chem") moveOut();
       newChem(name, "");
     },
-    chem: (frag) => {
-      if (caret.row.mode === "chem") ins(...[...frag].map(tch));
-      else newChem("\\ce", frag);
+    chem: (frag, box2 = "\\ce") => {
+      if (caret.row.mode === "chem") chemChars(frag);
+      else newChem(box2, frag);
+    },
+    latex: (code2) => {
+      ensureMath();
+      const at = code2.indexOf("\u2038"), nodes = parse(code2.replace("\u2038", "")).nodes;
+      ins(...nodes);
+      if (at >= 0) {
+        const n = nodes.find((x) => x.t === "cmd");
+        const r = n && n.args[0];
+        if (r) caret = { row: r, i: 0 };
+      }
     }
   };
   const PAL = PALETTE;
@@ -2039,7 +2103,15 @@ function setup(api, host, o) {
     });
     panes.replaceChildren(...list.map(pane));
     panes.classList.toggle("multi", list.length > 1);
+    requestAnimationFrame(fitKeys);
     panes.querySelectorAll(".qutex-pane").forEach((p) => p.firstChild.textContent = T.sections[p.dataset.s]);
+  }
+  function fitKeys() {
+    panes.querySelectorAll(".qutex-keys .qutex-k:not([data-fit])").forEach((b) => {
+      if (!b.clientWidth) return;
+      b.dataset.fit = "1";
+      for (let n = 2; n <= 4 && b.scrollWidth > b.clientWidth + 1; n++) b.style.gridColumn = `span ${n}`;
+    });
   }
   function toggleSection(t, force) {
     const on2 = force ?? !open.has(t);

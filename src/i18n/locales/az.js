@@ -26,7 +26,7 @@ export default {
     'Matrisdə: <kbd>&amp;</kbd> növbəti xana, <kbd>Enter</kbd> yeni sətir',
     'Seçmək üçün <kbd>Shift</kbd>+oxlar və ya siçanla dartın; əlavə edilən struktur seçimi öz içinə alır',
     'İstənilən hissəni LaTeX kimi redaktə etmək üçün onun üzərinə iki dəfə klikləyin',
-    '<b>Kimya</b> xanaları mhchem sintaksisindən istifadə edir, məsələn, <kbd>2H2 + O2 -&gt; 2H2O</kbd>. Xananın içində kodu, çıxanda isə hazır reaksiyanı görürsünüz',
+    '<b>Kimya</b> xanaları mhchem sintaksisindən istifadə edir, məsələn, <kbd>2H2 + O2 -&gt; 2H2O</kbd>; rabitələr <kbd>-</kbd> <kbd>=</kbd> <kbd>#</kbd> ilə yazılır, məsələn, <kbd>H-C#C-H</kbd>. Xananın içində kodu, çıxanda isə hazır nəticəni görürsünüz',
     'Kopyalama və yapışdırma LaTeX ilə işləyir, ona görə istənilən yerdən düstur yapışdıra bilərsiniz',
     'KaTeX-in dəstəklədiyi, amma redaktorun ayrıca modelləşdirmədiyi hər şey redaktə edilə bilən LaTeX parçası kimi qalır'
   ]

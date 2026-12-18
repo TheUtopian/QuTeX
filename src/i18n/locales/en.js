@@ -26,7 +26,7 @@ export default {
     'In a matrix: <kbd>&amp;</kbd> next cell, <kbd>Enter</kbd> new row',
     '<kbd>Shift</kbd>+arrows or drag to select; adding a structure wraps the selection',
     'Double-click any piece to edit that part as LaTeX',
-    '<b>Chemistry</b> boxes use mhchem, e.g. <kbd>2H2 + O2 -&gt; 2H2O</kbd>. You see the code while inside the box and the rendered reaction when you leave',
+    '<b>Chemistry</b> boxes use mhchem, e.g. <kbd>2H2 + O2 -&gt; 2H2O</kbd>; bonds are <kbd>-</kbd> <kbd>=</kbd> <kbd>#</kbd>, as in <kbd>H-C#C-H</kbd>. You see the code while inside the box and the rendered result when you leave',
     'Copy and paste use LaTeX, so you can paste formulas from anywhere',
     'Anything KaTeX supports but the editor doesn’t model stays as an editable LaTeX chip'
   ]
