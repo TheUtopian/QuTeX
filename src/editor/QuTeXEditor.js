@@ -49,7 +49,7 @@ function setup(api, host, o) {
   const q = s => R.querySelector(s);
   const out = q('.qutex-out'), surf = q('.qutex-surface'), caretEl = q('.qutex-caret'), selEl = q('.qutex-sel'), ta = q('.qutex-ta'),
     code = q('.qutex-code'), msg = q('.qutex-msg'), scroller = q('.qutex-scroller'), pv = q('.qutex-pv'), envbar = q('.qutex-envbar'),
-    dlg = q('.qutex-dlg'), dta = q('.qutex-dta'), panes = q('.qutex-panes'), secbar = q('.qutex-secbar'), nav = q('.qutex-nav');
+    dlg = q('.qutex-dlg'), dta = q('.qutex-dta'), panes = q('.qutex-panes'), secbar = q('.qutex-secbar');
   if (!o.viewSwitch) q('.qutex-seg').hidden = true;
 
   /* ---------- state ---------- */
@@ -509,6 +509,18 @@ function setup(api, host, o) {
     openEdit();
   }
 
+  /* The toolbar never takes focus: only the formula input, the LaTeX code box and the dialog field can.
+     So clicking any button or empty toolbar space keeps the editor active (Editor.js keeps its block focused). */
+  const isField = el => el === ta || el === code || el === dta;
+  const guard = e => {
+    if (isField(e.target)) { e.stopPropagation(); return; }
+    if (e.target.closest && e.target.closest('.qutex-dlg') && e.target !== dlg) return;   // dialog buttons
+    if (!surf.contains(e.target)) e.preventDefault();
+    e.stopPropagation();
+  };
+  on(R, 'mousedown', guard);
+  on(R, 'pointerdown', e => { if (!isField(e.target) && !surf.contains(e.target) && !(e.target.closest && e.target.closest('.qutex-box'))) e.preventDefault(); });
+
   /* active state (toolbar: 'focus') */
   on(R, 'focusin', () => { if (!R.classList.contains('qutex-active')) { R.classList.add('qutex-active'); requestAnimationFrame(draw); o.onFocus && o.onFocus(api); } });
   on(R, 'focusout', () => setTimeout(() => {
@@ -546,12 +558,6 @@ function setup(api, host, o) {
     if (hole >= 0) { const p = a + hole + 1; code.setSelectionRange(p, p); }
     syncCode();
   }
-  function codeKey(k) {
-    const a = code.selectionStart, b = code.selectionEnd;
-    if (k === 'left') code.setSelectionRange(Math.max(0, a - 1), Math.max(0, a - 1));
-    if (k === 'right') code.setSelectionRange(b + 1, b + 1);
-    if (k === 'del') { if (a !== b) code.setRangeText('', a, b, 'end'); else if (a > 0) code.setRangeText('', a - 1, a, 'end'); syncCode(); }
-  }
   function setView(v, silent) {
     if (!VIEWS.includes(v)) return;
     if (view === 'latex' && v !== 'latex' && srcT) syncCode();
@@ -567,6 +573,9 @@ function setup(api, host, o) {
   R.querySelectorAll('.qutex-seg button').forEach(b => { on(b, 'pointerdown', e => e.preventDefault()); on(b, 'click', () => setView(b.dataset.m)); });
   on(q('.qutex-grp'), 'click', e => {
     const a = e.target.closest('[data-a]'); if (!a) return;
+    if (a.dataset.a === 'undo') act(undo, 'nav');
+    if (a.dataset.a === 'redo') act(redo, 'nav');
+    if (a.dataset.a === 'clear') { act(() => load('')); if (view === 'latex') code.value = ''; }
     if (a.dataset.a === 'zo' || a.dataset.a === 'zi') { o.scale = Math.min(3.2, Math.max(1, o.scale + (a.dataset.a === 'zi' ? .2 : -.2))); R.style.setProperty('--qutex-scale', o.scale); refresh(); }
   });
   q('.qutex-grp').querySelectorAll('button').forEach(b => on(b, 'pointerdown', e => e.preventDefault()));
@@ -600,7 +609,7 @@ function setup(api, host, o) {
   const chemOk = hasMhchem();
   const secList = (o.sections || o.tabs || SECTION_KEYS).filter(t => PAL[t] && (t !== 'chemistry' || chemOk));
   const mkKey = (html, fn, aria) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'qutex-k'; b.innerHTML = html;
+    const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.className = 'qutex-k'; b.innerHTML = html;
     if (aria) { b.title = aria; b.setAttribute('aria-label', aria); }
     b.addEventListener('pointerdown', e => e.preventDefault()); b.addEventListener('click', fn); return b;
   };
@@ -608,7 +617,6 @@ function setup(api, host, o) {
   const klabel = l => { if (!labelCache.has(l)) labelCache.set(l, K.renderToString((l.includes('\\begin') ? '\\footnotesize ' : '\\displaystyle ') + lab(l), {throwOnError: false, trust: true})); return labelCache.get(l); };
   /* sections: toggle buttons; every open section shows its keys, in palette order */
   let open = new Set(o.open || ['basic']);
-  if (o.storageKey) { try { const s = JSON.parse(localStorage.getItem(o.storageKey + ':sections')); if (Array.isArray(s)) open = new Set(s); } catch (e) {} }
   const paneCache = new Map();
   function pane(t) {
     if (!paneCache.has(t)) {
@@ -626,20 +634,9 @@ function setup(api, host, o) {
     panes.replaceChildren(...list.map(pane));
     panes.classList.toggle('multi', list.length > 1);
     panes.querySelectorAll('.qutex-pane').forEach(p => p.firstChild.textContent = T.sections[p.dataset.s]);
-    if (o.storageKey) { try { localStorage.setItem(o.storageKey + ':sections', JSON.stringify([...open])); } catch (e) {} }
   }
   function toggleSection(t, force) { const on = force ?? !open.has(t); if (on) open.add(t); else open.delete(t); showSections(); }
-  secList.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.s = t; b.addEventListener('pointerdown', e => e.preventDefault()); b.onclick = () => toggleSection(t); secbar.append(b); });
-  const NAV = [
-    ['←', 'left', () => view === 'latex' ? codeKey('left') : act(() => step(-1), 'nav')], ['→', 'right', () => view === 'latex' ? codeKey('right') : act(() => step(1), 'nav')],
-    ['↑', 'up', () => act(() => vertical(-1), 'nav'), 1], ['↓', 'down', () => act(() => vertical(1), 'nav'), 1],
-    ['⇥', 'next', () => act(() => tab(false), 'nav'), 1], ['⌫', 'del', () => view === 'latex' ? codeKey('del') : act(backspace, 'del')], ['grow'],
-    ['{ }', 'edit', openEdit, 1], ['↶', 'undo', () => act(undo, 'nav')], ['↷', 'redo', () => act(redo, 'nav')], ['', 'clear', () => act(() => load(''))]
-  ];
-  NAV.forEach(([l, k, fn, vis]) => {
-    if (l === 'grow') { const s = document.createElement('span'); s.className = 'qutex-grow'; nav.append(s); return; }
-    const b = mkKey(l, fn); b.dataset.k = k; if (vis) b.classList.add('qutex-vis'); nav.append(b);
-  });
+  secList.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.dataset.s = t; b.addEventListener('pointerdown', e => e.preventDefault()); b.onclick = () => toggleSection(t); secbar.append(b); });
   [['addRow', 'row+'], ['addCol', 'col+'], ['delRow', 'row-'], ['delCol', 'col-']].forEach(([k, op]) => { const b = mkKey('', () => act(() => envOp(op))); b.dataset.k = k; envbar.append(b); });
 
   function applyLang() {
@@ -648,7 +645,7 @@ function setup(api, host, o) {
     q('.qutex-seg').setAttribute('aria-label', T.viewLabel);
     const zo = q('[data-a=zo]'), zi = q('[data-a=zi]'); zo.title = T.smaller; zo.setAttribute('aria-label', T.smaller); zi.title = T.larger; zi.setAttribute('aria-label', T.larger);
     ta.setAttribute('aria-label', T.inputLabel); code.setAttribute('aria-label', T.codeLabel);
-    nav.querySelectorAll('[data-k]').forEach(b => { b.title = T.nav[b.dataset.k]; b.setAttribute('aria-label', T.nav[b.dataset.k]); if (b.dataset.k === 'clear') b.textContent = T.clear; });
+    ['undo', 'redo', 'clear'].forEach(k => { const b = q(`[data-a=${k}]`); b.title = T.nav[k]; b.setAttribute('aria-label', T.nav[k]); if (k === 'clear') b.textContent = T.clear; });
     secbar.setAttribute('aria-label', T.sectionsLabel);
     [...secbar.children].forEach(b => b.textContent = T.sections[b.dataset.s]);
     panes.querySelectorAll('.qutex-pane').forEach(p => p.firstChild.textContent = T.sections[p.dataset.s]);

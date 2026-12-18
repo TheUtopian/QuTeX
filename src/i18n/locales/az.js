@@ -5,7 +5,7 @@ export default {
   viewLabel: 'Görünüş',
   smaller: 'Kiçilt', larger: 'Böyüt',
   copied: 'LaTeX kimi kopyalandı',
-  nav: {left: 'Sola', right: 'Sağa', up: 'Yuxarı', down: 'Aşağı', next: 'Növbəti boş xana', del: 'Sil', edit: 'Seçilmiş hissəni LaTeX kimi redaktə et', undo: 'Geri qaytar', redo: 'Təkrarla', clear: 'Təmizlə'},
+  nav: {undo: 'Geri qaytar', redo: 'Təkrarla', clear: 'Təmizlə'},
   clear: 'Təmizlə',
   sectionsLabel: 'Bölmələr',
   sections: {basic: 'Əsas', greek: 'Yunan hərfləri', relations: 'Münasibətlər', arrows: 'Oxlar', bigops: 'Operatorlar', functions: 'Funksiyalar', accents: 'Aksentlər', fonts: 'Şriftlər', chemistry: 'Kimya', matrix: 'Matris'},
@@ -25,7 +25,7 @@ export default {
     '<kbd>Tab</kbd> növbəti boş xanaya keçir; ox düymələri strukturlara girib-çıxır',
     'Matrisdə: <kbd>&amp;</kbd> növbəti xana, <kbd>Enter</kbd> yeni sətir',
     'Seçmək üçün <kbd>Shift</kbd>+oxlar və ya siçanla dartın; əlavə edilən struktur seçimi öz içinə alır',
-    'İstənilən hissəni LaTeX kimi redaktə etmək üçün onun üzərinə iki dəfə klikləyin və ya <b>{ }</b> düyməsini basın',
+    'İstənilən hissəni LaTeX kimi redaktə etmək üçün onun üzərinə iki dəfə klikləyin',
     '<b>Kimya</b> xanaları mhchem sintaksisindən istifadə edir, məsələn, <kbd>2H2 + O2 -&gt; 2H2O</kbd>. Xananın içində kodu, çıxanda isə hazır reaksiyanı görürsünüz',
     'Kopyalama və yapışdırma LaTeX ilə işləyir, ona görə istənilən yerdən düstur yapışdıra bilərsiniz',
     'KaTeX-in dəstəklədiyi, amma redaktorun ayrıca modelləşdirmədiyi hər şey redaktə edilə bilən LaTeX parçası kimi qalır'

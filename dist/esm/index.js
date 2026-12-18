@@ -15,7 +15,7 @@ import {
   setKatex,
   strings,
   toHTML
-} from "./chunks/chunk-RTSPIROZ.js";
+} from "./chunks/chunk-RSLPYH5R.js";
 
 // src/index.js
 var normalize = (latex) => ex(parse(latex));

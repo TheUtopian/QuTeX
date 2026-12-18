@@ -5,7 +5,7 @@ export default {
   viewLabel: 'View',
   smaller: 'Smaller', larger: 'Larger',
   copied: 'Copied as LaTeX',
-  nav: {left: 'Move left', right: 'Move right', up: 'Move up', down: 'Move down', next: 'Next empty box', del: 'Delete', edit: 'Edit selection as LaTeX', undo: 'Undo', redo: 'Redo', clear: 'Clear'},
+  nav: {undo: 'Undo', redo: 'Redo', clear: 'Clear'},
   clear: 'Clear',
   sectionsLabel: 'Sections',
   sections: {basic: 'Basic', greek: 'Greek', relations: 'Relations', arrows: 'Arrows', bigops: 'Big ops', functions: 'Functions', accents: 'Accents', fonts: 'Fonts', chemistry: 'Chemistry', matrix: 'Matrix'},
@@ -25,7 +25,7 @@ export default {
     '<kbd>Tab</kbd> jumps to the next empty box; arrow keys step in and out',
     'In a matrix: <kbd>&amp;</kbd> next cell, <kbd>Enter</kbd> new row',
     '<kbd>Shift</kbd>+arrows or drag to select; adding a structure wraps the selection',
-    'Double-click any piece, or press <b>{ }</b>, to edit that part as LaTeX',
+    'Double-click any piece to edit that part as LaTeX',
     '<b>Chemistry</b> boxes use mhchem, e.g. <kbd>2H2 + O2 -&gt; 2H2O</kbd>. You see the code while inside the box and the rendered reaction when you leave',
     'Copy and paste use LaTeX, so you can paste formulas from anywhere',
     'Anything KaTeX supports but the editor doesn’t model stays as an editable LaTeX chip'

@@ -36,6 +36,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   // section toggles: open several at once, close again
   const panes = () => pg.evaluate(() => [...document.querySelectorAll('#main .qutex-pane')].map(p => p.dataset.s).join(','));
   ok(await panes() === 'basic', 'only Basic open by default');
+  ok(await pg.evaluate(() => [...document.querySelectorAll('#ejs .qutex-pane')].every(p => p.dataset.s === 'basic')), 'Editor.js formulas open Basic by default');
   await pg.click('#main .qutex-secbar [data-s=greek]'); await pg.click('#main .qutex-secbar [data-s=chemistry]');
   ok(await panes() === 'basic,greek,chemistry', 'several sections open together: ' + await panes());
   ok(await pg.evaluate(() => getComputedStyle(document.querySelector('#main .qutex-pane .qutex-cap')).display) === 'block', 'section captions shown when several are open');
@@ -62,6 +63,19 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await pg.mouse.click(bb.x + bb.width - 2, bb.y + bb.height / 2);
   await pg.waitForTimeout(150);
   ok(await f1.evaluate(e => e.classList.contains('qutex-active')), 'formula block shows toolbar when active');
+  // toolbar clicks must not take focus or close the toolbar (Editor.js 'focus' mode)
+  const stillActive = () => f1.evaluate(e => e.classList.contains('qutex-active') && e.contains(document.activeElement));
+  await f1.locator('.qutex-secbar [data-s=greek]').click(); ok(await stillActive(), 'section toggle keeps the formula active');
+  await f1.locator('.qutex-secbar [data-s=greek]').click();
+  await f1.locator('[data-a=zi]').click(); await f1.locator('[data-a=zo]').click(); ok(await stillActive(), 'size buttons keep the formula active');
+  const pad = await f1.locator('.qutex-secbar').boundingBox(); await pg.mouse.click(pad.x + pad.width - 3, pad.y + 3);
+  ok(await stillActive(), 'clicking empty toolbar space keeps the formula active');
+  await f1.locator('.qutex-keys .qutex-k').nth(16).click(); await f1.locator('[data-a=undo]').click();
+  ok(await stillActive(), 'palette key and undo keep the formula active');
+  await f1.locator('.qutex-seg [data-m=latex]').click(); await f1.locator('.qutex-seg [data-m=display]').click();
+  ok(await stillActive(), 'view switch keeps the formula active');
+  ok(await f1.evaluate(e => [...e.querySelectorAll('button')].filter(b => !b.closest('.qutex-dlg')).every(b => b.tabIndex === -1)), 'toolbar buttons are not focusable');
+  ok(await f1.evaluate(e => !e.querySelector('.qutex-nav') && !!e.querySelector('.qutex-bar [data-a=undo]') && !!e.querySelector('.qutex-bar [data-a=clear]')), 'undo/redo/clear sit in the top bar; move/delete row removed');
   await pg.keyboard.type('+mgh');
   await pg.keyboard.press('Enter'); await pg.keyboard.press('Backspace'); await pg.keyboard.type('h');
   ok(await nBlocks() === n0, 'Enter/Backspace inside formula do not touch Editor.js blocks');

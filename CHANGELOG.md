@@ -4,6 +4,9 @@
 
 - Palette sections are toggle buttons instead of tabs. Several can be open at once, and the buttons wrap on narrow screens. New options `sections` and `open`; new methods `getOpenSections()`, `setOpenSections()` and `toggleSection()`. `tabs` still works as an alias for `sections`.
 - Toolbar buttons sit edge to edge, sharing borders, with no gaps.
+- Removed the move (← → ↑ ↓), next-box, delete and “edit as LaTeX” buttons; Undo, Redo and Clear moved to the top bar next to the size buttons. Keyboard shortcuts and double-click editing still work.
+- The toolbar never takes focus: buttons are out of the Tab order, and clicking any button or empty toolbar space keeps focus in the formula. Fixes the Editor.js toolbar closing when you clicked a button.
+- Basic is the only section open when an editor starts; section choices are no longer remembered between page loads.
 - Removed the Copy LaTeX button. Ctrl+C / ⌘C still copies as LaTeX, and the LaTeX view shows the code.
 
 ## 0.1.0 — 2026-12-18

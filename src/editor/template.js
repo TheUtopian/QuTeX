@@ -3,11 +3,14 @@ export const VIEWS = ['normal', 'display', 'latex'];
 
 export const template = () => `
   <div class="qutex-bar">
-    <div class="qutex-seg" role="radiogroup">${VIEWS.map(v => `<button type="button" role="radio" data-m="${v}"></button>`).join('')}</div>
+    <div class="qutex-seg" role="radiogroup">${VIEWS.map(v => `<button type="button" role="radio" tabindex="-1" data-m="${v}"></button>`).join('')}</div>
     <span class="qutex-sp"></span>
     <span class="qutex-grp">
-      <button type="button" class="qutex-k qutex-vis" data-a="zo">A−</button>
-      <button type="button" class="qutex-k qutex-vis" data-a="zi">A+</button>
+      <button type="button" tabindex="-1" class="qutex-k" data-a="undo">↶</button>
+      <button type="button" tabindex="-1" class="qutex-k" data-a="redo">↷</button>
+      <button type="button" tabindex="-1" class="qutex-k" data-a="clear"></button>
+      <button type="button" tabindex="-1" class="qutex-k qutex-vis" data-a="zo">A−</button>
+      <button type="button" tabindex="-1" class="qutex-k qutex-vis" data-a="zi">A+</button>
     </span>
   </div>
   <div class="qutex-scroller"><div class="qutex-surface">
@@ -20,7 +23,6 @@ export const template = () => `
   <textarea class="qutex-code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" hidden></textarea>
   <p class="qutex-msg"></p>
   <div class="qutex-tools">
-    <div class="qutex-nav"></div>
     <div class="qutex-secbar" role="group"></div>
     <div class="qutex-panes"></div>
     <div class="qutex-envbar"><span></span></div>
