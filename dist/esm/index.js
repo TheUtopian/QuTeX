@@ -2,6 +2,7 @@
 import {
   PALETTE,
   QuTeXEditor,
+  SECTION_KEYS,
   TAB_KEYS,
   addLocale,
   ex,
@@ -14,7 +15,7 @@ import {
   setKatex,
   strings,
   toHTML
-} from "./chunks/chunk-AKJK6YWE.js";
+} from "./chunks/chunk-RTSPIROZ.js";
 
 // src/index.js
 var normalize = (latex) => ex(parse(latex));
@@ -22,6 +23,7 @@ var version = "0.1.0";
 export {
   PALETTE,
   QuTeXEditor,
+  SECTION_KEYS,
   TAB_KEYS,
   addLocale,
   getKatex,

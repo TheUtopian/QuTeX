@@ -1,6 +1,6 @@
 /* Type definitions for qutex */
 export type View = 'normal' | 'display' | 'latex';
-export type TabKey = 'basic' | 'greek' | 'relations' | 'arrows' | 'bigops' | 'functions' | 'accents' | 'fonts' | 'chemistry' | 'matrix';
+export type SectionKey = 'basic' | 'greek' | 'relations' | 'arrows' | 'bigops' | 'functions' | 'accents' | 'fonts' | 'chemistry' | 'matrix';
 
 export interface QuTeXEditorOptions {
   /** Initial LaTeX. */
@@ -15,8 +15,10 @@ export interface QuTeXEditorOptions {
   viewSwitch?: boolean;
   /** 'light' | 'dark' | 'auto' (follows the OS). Default 'light'. */
   theme?: 'light' | 'dark' | 'auto';
-  /** Palette tabs to show, in order. Default: all (chemistry only when mhchem is loaded). */
-  tabs?: TabKey[];
+  /** Palette sections offered as toggle buttons. Default: all (chemistry only when mhchem is loaded). */
+  sections?: SectionKey[];
+  /** Sections shown at start. Default ['basic']. Remembered with storageKey. */
+  open?: SectionKey[];
   /** Formula size relative to the surrounding text. Default 1.9. */
   scale?: number;
   autofocus?: boolean;
@@ -45,6 +47,10 @@ export class QuTeXEditor {
   isDisplay(): boolean;
   setLang(lang: string): void;
   getLang(): string;
+  getOpenSections(): SectionKey[];
+  setOpenSections(sections: SectionKey[]): void;
+  /** Show or hide one section (toggles when `on` is omitted). */
+  toggleSection(section: SectionKey, on?: boolean): void;
   focus(): void;
   setCaret(where?: 'start' | 'end'): void;
   insertLatex(latex: string): void;
@@ -53,12 +59,14 @@ export class QuTeXEditor {
   destroy(): void;
 }
 
-export const TAB_KEYS: TabKey[];
+export const SECTION_KEYS: SectionKey[];
+/** @deprecated use SECTION_KEYS */
+export const TAB_KEYS: SectionKey[];
 export function renderStatic(el: HTMLElement, latex: string, opts?: { display?: boolean }): void;
 /** LaTeX → KaTeX HTML string. */
 export function toHTML(latex: string, opts?: { display?: boolean }): string;
 export interface PaletteKey { label: string; run: (ops: unknown) => void; code: string; chem?: string; }
-export const PALETTE: Record<TabKey, PaletteKey[]>;
+export const PALETTE: Record<SectionKey, PaletteKey[]>;
 export function injectStyles(doc?: Document): void;
 /** Parse LaTeX into the editor's model (never throws). */
 export function parse(latex: string, mode?: 'math' | 'text'): unknown;

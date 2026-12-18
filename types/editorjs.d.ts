@@ -1,5 +1,5 @@
 /* Type definitions for qutex/editorjs */
-import type { TabKey } from './index';
+import type { SectionKey } from './index';
 
 export interface FormulaData { latex: string; display: boolean; }
 export interface FormulaConfig {
@@ -9,7 +9,10 @@ export interface FormulaConfig {
   katex?: unknown;
   /** Default 'focus': tools appear only while a formula is being edited. */
   toolbar?: boolean | 'focus';
-  tabs?: TabKey[];
+  /** Palette sections offered. Default: all. */
+  sections?: SectionKey[];
+  /** Sections shown when editing starts. Default ['basic']. */
+  open?: SectionKey[];
   /** Default 1.5. */
   scale?: number;
   theme?: 'light' | 'dark' | 'auto';

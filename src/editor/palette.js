@@ -4,7 +4,7 @@
  *   run    (ops) => …   action in the visual views; `ops` is provided by the editor
  *   code   LaTeX inserted at the cursor in the LaTeX view
  *   chem   fragment inserted instead of `code` when the cursor is already inside \ce{…}
- * Add a tab: add a key to PALETTE and a matching name under `tabs` in each locale. */
+ * Add a section: add a key to PALETTE and a matching name under `sections` in each locale. */
 import {CMDS} from '../core/symbols.js';
 
 const W = s => s.trim().split(/\s+/);
@@ -53,4 +53,6 @@ export const PALETTE = {
   matrix: W('matrix pmatrix bmatrix vmatrix Bmatrix cases aligned').map(envK)
 };
 
-export const TAB_KEYS = Object.keys(PALETTE);
+export const SECTION_KEYS = Object.keys(PALETTE);
+/** @deprecated use SECTION_KEYS */
+export const TAB_KEYS = SECTION_KEYS;

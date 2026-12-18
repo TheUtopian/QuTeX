@@ -5,15 +5,16 @@
 .qutex *{box-sizing:border-box;min-width:0}
 .qutex button{font:inherit;color:inherit}
 .qutex button:focus-visible,.qutex textarea:focus-visible{outline:2px solid var(--qutex-slate);outline-offset:2px}
-.qutex-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--qutex-rule)}
+.qutex-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--qutex-rule)}
 .qutex-sp{flex:1}
 .qutex-seg{display:inline-flex;border:1px solid var(--qutex-ink)}
 .qutex-seg button{min-height:42px;padding:0 14px;background:var(--qutex-key);border:0;border-left:1px solid var(--qutex-ink);cursor:pointer;font-size:15px}
 .qutex-seg button:first-child{border-left:0}
 .qutex-seg button.on{background:var(--qutex-ink);color:var(--qutex-bg);font-weight:600}
-.qutex-grp{display:flex;gap:6px;margin-left:auto}
-.qutex-k{min-height:44px;min-width:44px;padding:0 10px;background:var(--qutex-key);border:1px solid var(--qutex-rule);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.qutex-k:hover{border-color:var(--qutex-slate)}
+.qutex-grp{display:flex;margin-left:auto}
+.qutex-k{position:relative;min-height:44px;min-width:44px;padding:0 10px;background:var(--qutex-key);border:1px solid var(--qutex-rule);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.qutex-k:hover{border-color:var(--qutex-slate);z-index:1}
+.qutex-k:focus-visible{z-index:2}
 .qutex-k:active{background:var(--qutex-panel)}
 .qutex-k .katex{font-size:1.1em}
 .qutex-scroller{overflow-x:auto;background:var(--qutex-bg);border-bottom:1px solid var(--qutex-rule)}
@@ -36,16 +37,24 @@
 .qutex-msg{margin:0;padding:0 12px;font-size:14px;color:var(--qutex-mute)}
 .qutex-msg:not(:empty){padding:8px 12px;border-bottom:1px solid var(--qutex-rule)}
 .qutex-msg.err{color:var(--qutex-accent)}
-.qutex-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--qutex-rule)}
+.qutex-nav{display:flex;flex-wrap:wrap;padding:8px 13px 9px 12px;border-bottom:1px solid var(--qutex-rule)}
 .qutex-nav .qutex-grow{flex:1}
-.qutex-tabs{display:flex;overflow-x:auto;padding:0 12px;border-bottom:1px solid var(--qutex-rule)}
-.qutex-tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--qutex-mute);font-size:15px}
-.qutex-tabs button.on{color:var(--qutex-ink);border-bottom-color:var(--qutex-accent);font-weight:600}
-.qutex-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;padding:12px}
-.qutex-keys .qutex-k{min-height:50px;padding:0 4px;overflow:hidden}
-.qutex-envbar{display:none;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.qutex-secbar{display:flex;flex-wrap:wrap;padding:8px 13px 9px 12px;border-bottom:1px solid var(--qutex-rule)}
+.qutex-secbar button{position:relative;min-height:40px;padding:0 12px;margin:0 -1px -1px 0;background:var(--qutex-key);border:1px solid var(--qutex-rule);cursor:pointer;color:var(--qutex-mute);font-size:14px;white-space:nowrap}
+.qutex-secbar button:hover{border-color:var(--qutex-slate);z-index:1}
+.qutex-secbar button.on{background:var(--qutex-ink);border-color:var(--qutex-ink);color:var(--qutex-bg);font-weight:600;z-index:1}
+.qutex-secbar button.on+button.on{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--qutex-bg) 40%,transparent)}
+.qutex-pane{padding:10px 13px 11px 12px}
+.qutex-pane+.qutex-pane{border-top:1px solid var(--qutex-rule)}
+.qutex-cap{display:none;font-size:13px;color:var(--qutex-mute);margin:0 0 6px}
+.qutex-panes.multi .qutex-cap{display:block}
+.qutex-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.qutex-keys .qutex-k{min-height:48px;padding:0 4px;overflow:hidden}
+/* toolbars: no gaps, neighbouring buttons share one border */
+.qutex-nav .qutex-k,.qutex-keys .qutex-k,.qutex-grp .qutex-k,.qutex-envbar .qutex-k{margin:0 -1px -1px 0}
+.qutex-envbar{display:none;flex-wrap:wrap;padding:0 13px 13px 12px}
 .qutex-envbar.show{display:flex}
-.qutex-envbar span{font-size:14px;color:var(--qutex-mute);align-self:center;margin-right:4px}
+.qutex-envbar span{font-size:14px;color:var(--qutex-mute);align-self:center;margin-right:8px}
 .qutex.code .qutex-vis{display:none}
 .qutex-dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;z-index:1000}
 .qutex-dlg.show{display:flex}
@@ -62,5 +71,5 @@
 .qutex[data-toolbar=focus] .qutex-tools{order:4}
 .qutex[data-toolbar=false] .qutex-tools{display:none}
 .qutex-static{overflow-x:auto;padding:6px 0}
-@media(max-width:520px){.qutex-seg button{padding:0 11px}.qutex-bar .qutex-sp{display:none}}
+@media(max-width:520px){.qutex-seg button{padding:0 11px}.qutex-bar .qutex-sp{display:none}.qutex-nav .qutex-grow{display:none}}
 @media (prefers-reduced-motion:reduce){.qutex-caret{animation:none}}

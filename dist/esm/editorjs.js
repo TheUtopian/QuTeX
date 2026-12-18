@@ -6,7 +6,7 @@ import {
   setKatex,
   strings,
   toHTML
-} from "./chunks/chunk-AKJK6YWE.js";
+} from "./chunks/chunk-RTSPIROZ.js";
 
 // src/editorjs/FormulaTool.js
 var ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H6l6 7-6 7h12"/></svg>';
@@ -70,7 +70,8 @@ var FormulaTool = class {
       view: this.data.display ? "display" : "normal",
       lang: this.config.lang || "en",
       toolbar: this.config.toolbar ?? "focus",
-      tabs: this.config.tabs,
+      sections: this.config.sections || this.config.tabs,
+      open: this.config.open || ["basic"],
       scale: this.config.scale || 1.5,
       theme: this.config.theme || "light",
       onChange: () => {

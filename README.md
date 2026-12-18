@@ -3,7 +3,7 @@
 **A visual math editor that renders with KaTeX.** Click anywhere in a rendered formula and type: fractions, roots, scripts, matrices and chemical equations are real boxes you step into, and the LaTeX stays clean.
 
 - **Three views:** Normal (inline), Display, and LaTeX (editable code)
-- **Palette:** basic, Greek, relations, arrows, big operators, functions, accents, fonts, **chemistry (mhchem)**, matrices
+- **Palette:** basic, Greek, relations, arrows, big operators, functions, accents, fonts, **chemistry (mhchem)**, matrices. Toggle any combination of sections on or off.
 - **Fast typing:**
   - `/` makes a fraction and `^` / `_` make scripts
   - `\alpha` followed by Space inserts the symbol
@@ -77,7 +77,8 @@ With the script-tag build, write `new QuTeX.QuTeXEditor(...)`. See [`examples/ba
 | `toolbar` | `true` | `true` shows it always, `'focus'` only while editing, `false` never |
 | `viewSwitch` | `true` | Show the Normal / Display / LaTeX switch |
 | `theme` | `'light'` | `'light'`, `'dark'` or `'auto'` (follows the OS) |
-| `tabs` | all | Which palette tabs to show, e.g. `['basic', 'greek', 'chemistry']` |
+| `sections` | all | Palette sections offered as toggle buttons, e.g. `['basic', 'greek', 'chemistry']` |
+| `open` | `['basic']` | Sections shown at start. Several can be open at once. Remembered with `storageKey`. |
 | `scale` | `1.9` | Formula size relative to the surrounding text |
 | `readOnly` | `false` | Display only, no editing |
 | `autofocus` | `false` | |
@@ -95,6 +96,7 @@ With the script-tag build, write `new QuTeX.QuTeXEditor(...)`. See [`examples/ba
 - `getView()`, `setView(view)`
 - `isDisplay()`
 - `setLang(lang)`, `getLang()`
+- `getOpenSections()`, `setOpenSections(list)`, `toggleSection(name, on?)`
 - `focus()`, `setCaret('start' | 'end')`
 - `insertLatex(latex)`
 - `undo()`, `redo()`
@@ -151,7 +153,8 @@ With the script-tag build, use `QuTeX.FormulaTool`. See [`examples/editorjs.html
 | `lang` | `'en'`, `'az'` or `'ru'` |
 | `katex` | KaTeX instance |
 | `toolbar` | `'focus'` (default), `true` or `false` |
-| `tabs` | Palette tabs to show |
+| `sections` | Palette sections offered |
+| `open` | Sections shown when editing starts (default `['basic']`) |
 | `scale` | Formula size (default `1.5`) |
 | `theme` | `'light'`, `'dark'` or `'auto'` |
 | `keepEmpty` | `true` / `false` |
@@ -166,7 +169,7 @@ QuTeX ships with `en`, `az` and `ru`, one file each in [`src/i18n/locales/`](src
 
 ```js
 import { addLocale } from 'qutex';
-addLocale('tr', { view: { normal: 'Satır içi', display: 'Blok' }, copy: 'LaTeX kopyala' });
+addLocale('tr', { view: { normal: 'Satır içi', display: 'Blok' }, sections: { basic: 'Temel' } });
 ```
 
 To add one to the project itself, copy `en.js`, translate it and register it in `src/i18n/index.js`. A unit test checks that every language covers every key.
@@ -199,7 +202,7 @@ src/
     katex.js            KaTeX instance and probing
   editor/
     QuTeXEditor.js      the component: input, caret, selection, undo, views
-    palette.js          palette tabs and keys (declarative)
+    palette.js          palette sections and keys (declarative)
     template.js         editor DOM
     static.js           stylesheet injection, read-only rendering
     styles.css          scoped styles (qutex-* classes, --qutex-* variables)

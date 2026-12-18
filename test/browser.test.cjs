@@ -30,8 +30,20 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   ok(tex1 === 'x^2+\\sin\\frac{\\alpha}{2}', 'typing → ' + tex1);
   // language
   await pg.click('.langs [data-l=az]'); await pg.waitForTimeout(500);
-  const az = await pg.evaluate(() => [...document.querySelectorAll('#main .qutex-tabs button')].map(b => b.textContent).slice(0, 3).join('|') + ' / ' + document.querySelector('#main [data-a=copy]').textContent);
-  ok(az.startsWith('Əsas|Yunan hərfləri'), 'Azerbaijani UI: ' + az);
+  const az = await pg.evaluate(() => [...document.querySelectorAll('#main .qutex-secbar button')].map(b => b.textContent).slice(0, 3).join('|') + ' / ' + [...document.querySelectorAll('#main .qutex-seg button')].map(b => b.textContent).join('|'));
+  ok(az.startsWith('Əsas|Yunan hərfləri') && az.includes('Sətirdaxili'), 'Azerbaijani UI: ' + az);
+  ok(await pg.locator('#main [data-a=copy]').count() === 0, 'no Copy LaTeX button');
+  // section toggles: open several at once, close again
+  const panes = () => pg.evaluate(() => [...document.querySelectorAll('#main .qutex-pane')].map(p => p.dataset.s).join(','));
+  ok(await panes() === 'basic', 'only Basic open by default');
+  await pg.click('#main .qutex-secbar [data-s=greek]'); await pg.click('#main .qutex-secbar [data-s=chemistry]');
+  ok(await panes() === 'basic,greek,chemistry', 'several sections open together: ' + await panes());
+  ok(await pg.evaluate(() => getComputedStyle(document.querySelector('#main .qutex-pane .qutex-cap')).display) === 'block', 'section captions shown when several are open');
+  await pg.click('#main .qutex-secbar [data-s=basic]'); await pg.click('#main .qutex-secbar [data-s=chemistry]');
+  ok(await panes() === 'greek', 'toggling hides a section: ' + await panes());
+  await pg.click('#main .qutex-secbar [data-s=basic]'); await pg.click('#main .qutex-secbar [data-s=greek]');
+  const gap = await pg.evaluate(() => { const k = document.querySelectorAll('#main .qutex-keys .qutex-k'); const a = k[0].getBoundingClientRect(), b = k[1].getBoundingClientRect(); return Math.round(b.left - a.right); });
+  ok(gap === -1, 'neighbouring keys share a border (gap ' + gap + 'px)');
   await pg.screenshot({path: 'test/az.png', clip: {x: 0, y: 0, width: 1100, height: 820}});
   await pg.click('.langs [data-l=ru]'); await pg.waitForTimeout(500);
   const ru = await pg.evaluate(() => [...document.querySelectorAll('#main .qutex-seg button')].map(b => b.textContent).join('|'));

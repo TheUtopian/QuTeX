@@ -9,7 +9,7 @@ import {ex} from '../../src/core/serializer.js';
 import {tagged} from '../../src/core/render.js';
 import {link} from '../../src/core/model.js';
 import {locales, strings, addLocale} from '../../src/i18n/index.js';
-import {PALETTE, TAB_KEYS} from '../../src/editor/palette.js';
+import {PALETTE, SECTION_KEYS} from '../../src/editor/palette.js';
 
 setKatex(katex);
 
@@ -60,18 +60,18 @@ test('every locale translates every English key', () => {
   }
 });
 
-test('every palette tab has a name in every locale', () => {
-  for (const code of Object.keys(locales)) for (const t of TAB_KEYS) assert.ok(locales[code].tabs[t], `${code}.tabs.${t}`);
+test('every palette section has a name in every locale', () => {
+  for (const code of Object.keys(locales)) for (const t of SECTION_KEYS) assert.ok(locales[code].sections[t], `${code}.sections.${t}`);
 });
 
 test('palette LaTeX snippets parse', () => {
-  for (const t of TAB_KEYS) for (const k of PALETTE[t]) assert.doesNotThrow(() => parse(k.code), `${t}: ${k.code}`);
+  for (const t of SECTION_KEYS) for (const k of PALETTE[t]) assert.doesNotThrow(() => parse(k.code), `${t}: ${k.code}`);
 });
 
 test('strings() falls back to English and handles region codes', () => {
-  assert.equal(strings('ru-RU').copy, locales.ru.copy);
-  assert.equal(strings('xx').copy, locales.en.copy);
-  addLocale('tr', {copy: 'LaTeX kopyala'});
-  assert.equal(strings('tr').copy, 'LaTeX kopyala');
+  assert.equal(strings('ru-RU').copied, locales.ru.copied);
+  assert.equal(strings('xx').copied, locales.en.copied);
+  addLocale('tr', {copied: 'LaTeX olarak kopyalandı'});
+  assert.equal(strings('tr').copied, 'LaTeX olarak kopyalandı');
   assert.equal(strings('tr').apply, locales.en.apply);
 });

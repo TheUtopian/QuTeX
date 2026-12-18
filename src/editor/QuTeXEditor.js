@@ -7,14 +7,14 @@ import {parse} from '../core/parser.js';
 import {tagged} from '../core/render.js';
 import {makeCmd, makeEnv, fromName, toText, toMath} from '../core/builders.js';
 import {strings} from '../i18n/index.js';
-import {PALETTE, TAB_KEYS} from './palette.js';
+import {PALETTE, SECTION_KEYS} from './palette.js';
 import {template, VIEWS} from './template.js';
 import {injectStyles} from './static.js';
 
 
 const DEFAULTS = {
   latex: '', view: 'display', lang: 'en', toolbar: true, viewSwitch: true, theme: 'light',
-  tabs: TAB_KEYS, scale: 1.9, autofocus: false, readOnly: false, injectStyles: true, storageKey: null,
+  sections: SECTION_KEYS, open: ['basic'], scale: 1.9, autofocus: false, readOnly: false, injectStyles: true, storageKey: null,
   onChange: null, onExit: null, onFocus: null, onBlur: null
 };
 
@@ -49,7 +49,7 @@ function setup(api, host, o) {
   const q = s => R.querySelector(s);
   const out = q('.qutex-out'), surf = q('.qutex-surface'), caretEl = q('.qutex-caret'), selEl = q('.qutex-sel'), ta = q('.qutex-ta'),
     code = q('.qutex-code'), msg = q('.qutex-msg'), scroller = q('.qutex-scroller'), pv = q('.qutex-pv'), envbar = q('.qutex-envbar'),
-    dlg = q('.qutex-dlg'), dta = q('.qutex-dta'), keys = q('.qutex-keys'), tabs = q('.qutex-tabs'), nav = q('.qutex-nav');
+    dlg = q('.qutex-dlg'), dta = q('.qutex-dta'), panes = q('.qutex-panes'), secbar = q('.qutex-secbar'), nav = q('.qutex-nav');
   if (!o.viewSwitch) q('.qutex-seg').hidden = true;
 
   /* ---------- state ---------- */
@@ -565,13 +565,9 @@ function setup(api, host, o) {
     if (o.storageKey) { try { localStorage.setItem(o.storageKey + ':view', v); } catch (e) {} }
   }
   R.querySelectorAll('.qutex-seg button').forEach(b => { on(b, 'pointerdown', e => e.preventDefault()); on(b, 'click', () => setView(b.dataset.m)); });
-  on(q('.qutex-grp'), 'click', async e => {
+  on(q('.qutex-grp'), 'click', e => {
     const a = e.target.closest('[data-a]'); if (!a) return;
     if (a.dataset.a === 'zo' || a.dataset.a === 'zi') { o.scale = Math.min(3.2, Math.max(1, o.scale + (a.dataset.a === 'zi' ? .2 : -.2))); R.style.setProperty('--qutex-scale', o.scale); refresh(); }
-    if (a.dataset.a === 'copy') {
-      try { await navigator.clipboard.writeText(ex(root)); setMsg(T.copied); }
-      catch (err) { setView('latex'); code.focus(); code.select(); setMsg(T.copyFallback); }
-    }
   });
   q('.qutex-grp').querySelectorAll('button').forEach(b => on(b, 'pointerdown', e => e.preventDefault()));
 
@@ -602,7 +598,7 @@ function setup(api, host, o) {
   const box = '\\textcolor{#8aa3b3}{\\square}';
   const lab = s => s.replaceAll('□', box);
   const chemOk = hasMhchem();
-  const tabList = (o.tabs || TAB_KEYS).filter(t => PAL[t] && (t !== 'chemistry' || chemOk));
+  const secList = (o.sections || o.tabs || SECTION_KEYS).filter(t => PAL[t] && (t !== 'chemistry' || chemOk));
   const mkKey = (html, fn, aria) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'qutex-k'; b.innerHTML = html;
     if (aria) { b.title = aria; b.setAttribute('aria-label', aria); }
@@ -610,12 +606,30 @@ function setup(api, host, o) {
   };
   const labelCache = new Map();
   const klabel = l => { if (!labelCache.has(l)) labelCache.set(l, K.renderToString((l.includes('\\begin') ? '\\footnotesize ' : '\\displaystyle ') + lab(l), {throwOnError: false, trust: true})); return labelCache.get(l); };
-  let curTab = tabList[0];
-  function showTab(t) {
-    curTab = t; [...tabs.children].forEach(b => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
-    keys.replaceChildren(...PAL[t].map(k => mkKey(klabel(k.label), () => view === 'latex' ? codeInsert(k.code ?? k.label.replaceAll('□', ''), k.chem) : act(() => { commitEntry(); k.run(ops); }), k.label.replace(/[\\{}□]/g, ' ').trim())));
+  /* sections: toggle buttons; every open section shows its keys, in palette order */
+  let open = new Set(o.open || ['basic']);
+  if (o.storageKey) { try { const s = JSON.parse(localStorage.getItem(o.storageKey + ':sections')); if (Array.isArray(s)) open = new Set(s); } catch (e) {} }
+  const paneCache = new Map();
+  function pane(t) {
+    if (!paneCache.has(t)) {
+      const p = document.createElement('div'); p.className = 'qutex-pane'; p.dataset.s = t;
+      const cap = document.createElement('div'); cap.className = 'qutex-cap';
+      const grid = document.createElement('div'); grid.className = 'qutex-keys';
+      grid.append(...PAL[t].map(k => mkKey(klabel(k.label), () => view === 'latex' ? codeInsert(k.code ?? k.label.replaceAll('□', ''), k.chem) : act(() => { commitEntry(); k.run(ops); }), k.label.replace(/[\\{}□]/g, ' ').trim())));
+      p.append(cap, grid); paneCache.set(t, p);
+    }
+    return paneCache.get(t);
   }
-  tabList.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t; b.setAttribute('role', 'tab'); b.addEventListener('pointerdown', e => e.preventDefault()); b.onclick = () => showTab(t); tabs.append(b); });
+  function showSections() {
+    const list = secList.filter(t => open.has(t));
+    [...secbar.children].forEach(b => { const on = open.has(b.dataset.s); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    panes.replaceChildren(...list.map(pane));
+    panes.classList.toggle('multi', list.length > 1);
+    panes.querySelectorAll('.qutex-pane').forEach(p => p.firstChild.textContent = T.sections[p.dataset.s]);
+    if (o.storageKey) { try { localStorage.setItem(o.storageKey + ':sections', JSON.stringify([...open])); } catch (e) {} }
+  }
+  function toggleSection(t, force) { const on = force ?? !open.has(t); if (on) open.add(t); else open.delete(t); showSections(); }
+  secList.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.s = t; b.addEventListener('pointerdown', e => e.preventDefault()); b.onclick = () => toggleSection(t); secbar.append(b); });
   const NAV = [
     ['←', 'left', () => view === 'latex' ? codeKey('left') : act(() => step(-1), 'nav')], ['→', 'right', () => view === 'latex' ? codeKey('right') : act(() => step(1), 'nav')],
     ['↑', 'up', () => act(() => vertical(-1), 'nav'), 1], ['↓', 'down', () => act(() => vertical(1), 'nav'), 1],
@@ -633,10 +647,11 @@ function setup(api, host, o) {
     R.querySelectorAll('.qutex-seg button').forEach(b => b.textContent = T.view[b.dataset.m]);
     q('.qutex-seg').setAttribute('aria-label', T.viewLabel);
     const zo = q('[data-a=zo]'), zi = q('[data-a=zi]'); zo.title = T.smaller; zo.setAttribute('aria-label', T.smaller); zi.title = T.larger; zi.setAttribute('aria-label', T.larger);
-    q('[data-a=copy]').textContent = T.copy;
     ta.setAttribute('aria-label', T.inputLabel); code.setAttribute('aria-label', T.codeLabel);
     nav.querySelectorAll('[data-k]').forEach(b => { b.title = T.nav[b.dataset.k]; b.setAttribute('aria-label', T.nav[b.dataset.k]); if (b.dataset.k === 'clear') b.textContent = T.clear; });
-    [...tabs.children].forEach(b => b.textContent = T.tabs[b.dataset.t]);
+    secbar.setAttribute('aria-label', T.sectionsLabel);
+    [...secbar.children].forEach(b => b.textContent = T.sections[b.dataset.s]);
+    panes.querySelectorAll('.qutex-pane').forEach(p => p.firstChild.textContent = T.sections[p.dataset.s]);
     envbar.querySelector('span').textContent = T.matrix;
     envbar.querySelectorAll('[data-k]').forEach(b => b.textContent = T[b.dataset.k]);
     q('[data-a=dcancel]').textContent = T.cancel; q('[data-a=dok]').textContent = T.apply;
@@ -660,6 +675,12 @@ function setup(api, host, o) {
     isDisplay: () => display,
     setLang(l) { o.lang = l; T = strings(l); applyLang(); },
     getLang: () => o.lang,
+    /** Palette sections currently shown. */
+    getOpenSections: () => secList.filter(t => open.has(t)),
+    /** Show exactly these palette sections. */
+    setOpenSections(list) { open = new Set(list); showSections(); },
+    /** Show or hide one palette section (toggles when `on` is omitted). */
+    toggleSection,
     focus() { if (view === 'latex') code.focus(); else { ta.focus({preventScroll: true}); draw(); } },
     /** Put the caret at the start or end. */
     setCaret(where = 'end') { caret = {row: root, i: where === 'start' ? 0 : root.nodes.length}; anchor = null; draw(); },
@@ -672,7 +693,7 @@ function setup(api, host, o) {
   load(o.latex);
   if (o.readOnly) { R.dataset.toolbar = 'false'; q('.qutex-bar').hidden = true; }
   applyLang();
-  showTab(curTab);
+  showSections();
   refresh();
   setView(view, true);
   if (o.autofocus) api.focus();

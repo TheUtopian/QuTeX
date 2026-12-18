@@ -8,7 +8,6 @@ export const template = () => `
     <span class="qutex-grp">
       <button type="button" class="qutex-k qutex-vis" data-a="zo">A−</button>
       <button type="button" class="qutex-k qutex-vis" data-a="zi">A+</button>
-      <button type="button" class="qutex-k" data-a="copy"></button>
     </span>
   </div>
   <div class="qutex-scroller"><div class="qutex-surface">
@@ -22,8 +21,8 @@ export const template = () => `
   <p class="qutex-msg"></p>
   <div class="qutex-tools">
     <div class="qutex-nav"></div>
-    <div class="qutex-tabs" role="tablist"></div>
-    <div class="qutex-keys"></div>
+    <div class="qutex-secbar" role="group"></div>
+    <div class="qutex-panes"></div>
     <div class="qutex-envbar"><span></span></div>
   </div>
   <div class="qutex-dlg" role="dialog" aria-modal="true">

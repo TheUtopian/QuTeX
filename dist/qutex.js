@@ -24,6 +24,7 @@ var QuTeX = (() => {
     FormulaTool: () => FormulaTool,
     PALETTE: () => PALETTE,
     QuTeXEditor: () => QuTeXEditor,
+    SECTION_KEYS: () => SECTION_KEYS,
     TAB_KEYS: () => TAB_KEYS,
     addLocale: () => addLocale,
     formulaToHTML: () => formulaToHTML,
@@ -554,12 +555,11 @@ var QuTeX = (() => {
     viewLabel: "View",
     smaller: "Smaller",
     larger: "Larger",
-    copy: "Copy LaTeX",
     copied: "Copied as LaTeX",
-    copyFallback: "Press Ctrl+C (\u2318C) to copy the selected LaTeX",
     nav: { left: "Move left", right: "Move right", up: "Move up", down: "Move down", next: "Next empty box", del: "Delete", edit: "Edit selection as LaTeX", undo: "Undo", redo: "Redo", clear: "Clear" },
     clear: "Clear",
-    tabs: { basic: "Basic", greek: "Greek", relations: "Relations", arrows: "Arrows", bigops: "Big ops", functions: "Functions", accents: "Accents", fonts: "Fonts", chemistry: "Chemistry", matrix: "Matrix" },
+    sectionsLabel: "Sections",
+    sections: { basic: "Basic", greek: "Greek", relations: "Relations", arrows: "Arrows", bigops: "Big ops", functions: "Functions", accents: "Accents", fonts: "Fonts", chemistry: "Chemistry", matrix: "Matrix" },
     matrix: "Matrix",
     addRow: "+ row",
     addCol: "+ column",
@@ -600,12 +600,11 @@ var QuTeX = (() => {
     viewLabel: "G\xF6r\xFCn\xFC\u015F",
     smaller: "Ki\xE7ilt",
     larger: "B\xF6y\xFCt",
-    copy: "LaTeX-i kopyala",
     copied: "LaTeX kimi kopyaland\u0131",
-    copyFallback: "Se\xE7ilmi\u015F LaTeX-i kopyalamaq \xFC\xE7\xFCn Ctrl+C (\u2318C) bas\u0131n",
     nav: { left: "Sola", right: "Sa\u011Fa", up: "Yuxar\u0131", down: "A\u015Fa\u011F\u0131", next: "N\xF6vb\u0259ti bo\u015F xana", del: "Sil", edit: "Se\xE7ilmi\u015F hiss\u0259ni LaTeX kimi redakt\u0259 et", undo: "Geri qaytar", redo: "T\u0259krarla", clear: "T\u0259mizl\u0259" },
     clear: "T\u0259mizl\u0259",
-    tabs: { basic: "\u018Fsas", greek: "Yunan h\u0259rfl\u0259ri", relations: "M\xFCnasib\u0259tl\u0259r", arrows: "Oxlar", bigops: "Operatorlar", functions: "Funksiyalar", accents: "Aksentl\u0259r", fonts: "\u015Eriftl\u0259r", chemistry: "Kimya", matrix: "Matris" },
+    sectionsLabel: "B\xF6lm\u0259l\u0259r",
+    sections: { basic: "\u018Fsas", greek: "Yunan h\u0259rfl\u0259ri", relations: "M\xFCnasib\u0259tl\u0259r", arrows: "Oxlar", bigops: "Operatorlar", functions: "Funksiyalar", accents: "Aksentl\u0259r", fonts: "\u015Eriftl\u0259r", chemistry: "Kimya", matrix: "Matris" },
     matrix: "Matris",
     addRow: "+ s\u0259tir",
     addCol: "+ s\xFCtun",
@@ -646,12 +645,11 @@ var QuTeX = (() => {
     viewLabel: "\u0412\u0438\u0434",
     smaller: "\u041C\u0435\u043D\u044C\u0448\u0435",
     larger: "\u0411\u043E\u043B\u044C\u0448\u0435",
-    copy: "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C LaTeX",
     copied: "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E \u043A\u0430\u043A LaTeX",
-    copyFallback: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 Ctrl+C (\u2318C), \u0447\u0442\u043E\u0431\u044B \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u044B\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0439 LaTeX",
     nav: { left: "\u0412\u043B\u0435\u0432\u043E", right: "\u0412\u043F\u0440\u0430\u0432\u043E", up: "\u0412\u0432\u0435\u0440\u0445", down: "\u0412\u043D\u0438\u0437", next: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0435 \u043F\u0443\u0441\u0442\u043E\u0435 \u043F\u043E\u043B\u0435", del: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C", edit: "\u0420\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u044B\u0434\u0435\u043B\u0435\u043D\u043D\u043E\u0435 \u043A\u0430\u043A LaTeX", undo: "\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C", redo: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C", clear: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C" },
     clear: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C",
-    tabs: { basic: "\u041E\u0441\u043D\u043E\u0432\u043D\u044B\u0435", greek: "\u0413\u0440\u0435\u0447\u0435\u0441\u043A\u0438\u0435", relations: "\u041E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u044F", arrows: "\u0421\u0442\u0440\u0435\u043B\u043A\u0438", bigops: "\u041E\u043F\u0435\u0440\u0430\u0442\u043E\u0440\u044B", functions: "\u0424\u0443\u043D\u043A\u0446\u0438\u0438", accents: "\u0410\u043A\u0446\u0435\u043D\u0442\u044B", fonts: "\u0428\u0440\u0438\u0444\u0442\u044B", chemistry: "\u0425\u0438\u043C\u0438\u044F", matrix: "\u041C\u0430\u0442\u0440\u0438\u0446\u044B" },
+    sectionsLabel: "\u0420\u0430\u0437\u0434\u0435\u043B\u044B",
+    sections: { basic: "\u041E\u0441\u043D\u043E\u0432\u043D\u044B\u0435", greek: "\u0413\u0440\u0435\u0447\u0435\u0441\u043A\u0438\u0435", relations: "\u041E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u044F", arrows: "\u0421\u0442\u0440\u0435\u043B\u043A\u0438", bigops: "\u041E\u043F\u0435\u0440\u0430\u0442\u043E\u0440\u044B", functions: "\u0424\u0443\u043D\u043A\u0446\u0438\u0438", accents: "\u0410\u043A\u0446\u0435\u043D\u0442\u044B", fonts: "\u0428\u0440\u0438\u0444\u0442\u044B", chemistry: "\u0425\u0438\u043C\u0438\u044F", matrix: "\u041C\u0430\u0442\u0440\u0438\u0446\u044B" },
     matrix: "\u041C\u0430\u0442\u0440\u0438\u0446\u0430",
     addRow: "+ \u0441\u0442\u0440\u043E\u043A\u0430",
     addCol: "+ \u0441\u0442\u043E\u043B\u0431\u0435\u0446",
@@ -780,7 +778,8 @@ var QuTeX = (() => {
     ],
     matrix: W2("matrix pmatrix bmatrix vmatrix Bmatrix cases aligned").map(envK)
   };
-  var TAB_KEYS = Object.keys(PALETTE);
+  var SECTION_KEYS = Object.keys(PALETTE);
+  var TAB_KEYS = SECTION_KEYS;
 
   // src/editor/template.js
   var VIEWS = ["normal", "display", "latex"];
@@ -791,7 +790,6 @@ var QuTeX = (() => {
     <span class="qutex-grp">
       <button type="button" class="qutex-k qutex-vis" data-a="zo">A\u2212</button>
       <button type="button" class="qutex-k qutex-vis" data-a="zi">A+</button>
-      <button type="button" class="qutex-k" data-a="copy"></button>
     </span>
   </div>
   <div class="qutex-scroller"><div class="qutex-surface">
@@ -805,8 +803,8 @@ var QuTeX = (() => {
   <p class="qutex-msg"></p>
   <div class="qutex-tools">
     <div class="qutex-nav"></div>
-    <div class="qutex-tabs" role="tablist"></div>
-    <div class="qutex-keys"></div>
+    <div class="qutex-secbar" role="group"></div>
+    <div class="qutex-panes"></div>
     <div class="qutex-envbar"><span></span></div>
   </div>
   <div class="qutex-dlg" role="dialog" aria-modal="true">
@@ -818,7 +816,7 @@ var QuTeX = (() => {
   </div>`;
 
   // src/editor/styles.css
-  var styles_default = "/* qutex \u2014 scoped styles. Theme with the --qutex-* variables. */\n.qutex{color-scheme:light;--qutex-bg:light-dark(#fff,#10191e);--qutex-ink:light-dark(#121212,#e7edf0);--qutex-mute:light-dark(#5b6670,#9aabb5);--qutex-accent:#e3120b;--qutex-slate:light-dark(#2e6f8e,#6fb0cf);--qutex-panel:light-dark(#e3ecf0,#1a2a33);--qutex-rule:light-dark(#d3dde3,#2b3d47);--qutex-key:light-dark(#fff,#14232b);--qutex-scale:1.9;\n  position:relative;display:flex;flex-direction:column;background:var(--qutex-panel);color:var(--qutex-ink);border-top:3px solid var(--qutex-ink);font-family:inherit;font-size:16px;line-height:1.5;text-align:left}\n.qutex[data-theme=dark]{color-scheme:dark}.qutex[data-theme=auto]{color-scheme:light dark}\n.qutex *{box-sizing:border-box;min-width:0}\n.qutex button{font:inherit;color:inherit}\n.qutex button:focus-visible,.qutex textarea:focus-visible{outline:2px solid var(--qutex-slate);outline-offset:2px}\n.qutex-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-sp{flex:1}\n.qutex-seg{display:inline-flex;border:1px solid var(--qutex-ink)}\n.qutex-seg button{min-height:42px;padding:0 14px;background:var(--qutex-key);border:0;border-left:1px solid var(--qutex-ink);cursor:pointer;font-size:15px}\n.qutex-seg button:first-child{border-left:0}\n.qutex-seg button.on{background:var(--qutex-ink);color:var(--qutex-bg);font-weight:600}\n.qutex-grp{display:flex;gap:6px;margin-left:auto}\n.qutex-k{min-height:44px;min-width:44px;padding:0 10px;background:var(--qutex-key);border:1px solid var(--qutex-rule);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}\n.qutex-k:hover{border-color:var(--qutex-slate)}\n.qutex-k:active{background:var(--qutex-panel)}\n.qutex-k .katex{font-size:1.1em}\n.qutex-scroller{overflow-x:auto;background:var(--qutex-bg);border-bottom:1px solid var(--qutex-rule)}\n.qutex-surface{position:relative;display:inline-block;min-width:100%;padding:28px 24px;cursor:text;touch-action:pan-x pan-y}\n.qutex-out{min-height:70px;display:flex;align-items:center;justify-content:center}\n.qutex-out .katex-display{margin:0}\n.qutex-out .katex{font-size:calc(var(--qutex-scale)*1em)}\n.qutex-out [data-ph]{outline:1.5px dashed light-dark(#93a9b7,#557585);outline-offset:-1px;border-radius:2px;background:light-dark(rgba(46,111,142,.07),rgba(111,176,207,.1))}\n.qutex-out [data-act]{outline:1.5px solid var(--qutex-accent);background:rgba(227,18,11,.08)}\n.qutex-out .qutex-chem{background:light-dark(#eef3f6,#1d2f38);outline:1.5px solid var(--qutex-slate);border-radius:3px;padding:0 3px;color:var(--qutex-slate)}\n.qutex-caret{position:absolute;width:2px;background:var(--qutex-accent);pointer-events:none;animation:qutex-blink 1.1s steps(1) infinite}\n.qutex-surface:not(.focus) .qutex-caret{opacity:.25;animation:none}\n@keyframes qutex-blink{50%{opacity:0}}\n.qutex-sel{position:absolute;pointer-events:none;background:rgba(46,111,142,.22);border-radius:2px}\n.qutex-ta{position:absolute;width:2px;height:20px;opacity:0;border:0;padding:0;margin:0;resize:none;overflow:hidden;font-size:16px;color:transparent;background:transparent;caret-color:transparent;pointer-events:none}\n.qutex-pv{text-align:center;margin-top:14px;padding-top:10px;border-top:1px dashed var(--qutex-rule);font-size:14px;color:var(--qutex-mute)}\n.qutex-pv .katex{font-size:1.5em;color:var(--qutex-ink)}\n.qutex-code{display:block;width:100%;min-height:140px;border:0;border-bottom:1px solid var(--qutex-rule);background:var(--qutex-bg);color:var(--qutex-ink);font:17px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:18px;resize:vertical}\n.qutex [hidden]{display:none!important}\n.qutex-msg{margin:0;padding:0 12px;font-size:14px;color:var(--qutex-mute)}\n.qutex-msg:not(:empty){padding:8px 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-msg.err{color:var(--qutex-accent)}\n.qutex-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-nav .qutex-grow{flex:1}\n.qutex-tabs{display:flex;overflow-x:auto;padding:0 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--qutex-mute);font-size:15px}\n.qutex-tabs button.on{color:var(--qutex-ink);border-bottom-color:var(--qutex-accent);font-weight:600}\n.qutex-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;padding:12px}\n.qutex-keys .qutex-k{min-height:50px;padding:0 4px;overflow:hidden}\n.qutex-envbar{display:none;gap:6px;flex-wrap:wrap;padding:0 12px 12px}\n.qutex-envbar.show{display:flex}\n.qutex-envbar span{font-size:14px;color:var(--qutex-mute);align-self:center;margin-right:4px}\n.qutex.code .qutex-vis{display:none}\n.qutex-dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;z-index:1000}\n.qutex-dlg.show{display:flex}\n.qutex-box{background:var(--qutex-bg);border-top:3px solid var(--qutex-accent);width:min(560px,100%);padding:16px;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.25)}\n.qutex-box h3{margin:0;font-size:19px;line-height:1.2}\n.qutex-dta{width:100%;min-height:90px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--qutex-rule);background:var(--qutex-bg);color:var(--qutex-ink)}\n.qutex-row{display:flex;gap:8px;justify-content:flex-end}\n.qutex-ok{background:var(--qutex-ink)!important;color:var(--qutex-bg)!important;border-color:var(--qutex-ink)!important}\n/* toolbar: 'focus' \u2014 tools appear only while the editor is active (used by the Editor.js tool) */\n.qutex[data-toolbar=focus]:not(.qutex-active){background:transparent;border-top-color:transparent}\n.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-bar,.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-tools,.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-caret{display:none}\n.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-scroller{background:transparent;border-bottom-color:transparent}\n.qutex[data-toolbar=focus] .qutex-bar{order:3;border-top:1px solid var(--qutex-rule)}\n.qutex[data-toolbar=focus] .qutex-tools{order:4}\n.qutex[data-toolbar=false] .qutex-tools{display:none}\n.qutex-static{overflow-x:auto;padding:6px 0}\n@media(max-width:520px){.qutex-seg button{padding:0 11px}.qutex-bar .qutex-sp{display:none}}\n@media (prefers-reduced-motion:reduce){.qutex-caret{animation:none}}\n";
+  var styles_default = "/* qutex \u2014 scoped styles. Theme with the --qutex-* variables. */\n.qutex{color-scheme:light;--qutex-bg:light-dark(#fff,#10191e);--qutex-ink:light-dark(#121212,#e7edf0);--qutex-mute:light-dark(#5b6670,#9aabb5);--qutex-accent:#e3120b;--qutex-slate:light-dark(#2e6f8e,#6fb0cf);--qutex-panel:light-dark(#e3ecf0,#1a2a33);--qutex-rule:light-dark(#d3dde3,#2b3d47);--qutex-key:light-dark(#fff,#14232b);--qutex-scale:1.9;\n  position:relative;display:flex;flex-direction:column;background:var(--qutex-panel);color:var(--qutex-ink);border-top:3px solid var(--qutex-ink);font-family:inherit;font-size:16px;line-height:1.5;text-align:left}\n.qutex[data-theme=dark]{color-scheme:dark}.qutex[data-theme=auto]{color-scheme:light dark}\n.qutex *{box-sizing:border-box;min-width:0}\n.qutex button{font:inherit;color:inherit}\n.qutex button:focus-visible,.qutex textarea:focus-visible{outline:2px solid var(--qutex-slate);outline-offset:2px}\n.qutex-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-sp{flex:1}\n.qutex-seg{display:inline-flex;border:1px solid var(--qutex-ink)}\n.qutex-seg button{min-height:42px;padding:0 14px;background:var(--qutex-key);border:0;border-left:1px solid var(--qutex-ink);cursor:pointer;font-size:15px}\n.qutex-seg button:first-child{border-left:0}\n.qutex-seg button.on{background:var(--qutex-ink);color:var(--qutex-bg);font-weight:600}\n.qutex-grp{display:flex;margin-left:auto}\n.qutex-k{position:relative;min-height:44px;min-width:44px;padding:0 10px;background:var(--qutex-key);border:1px solid var(--qutex-rule);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}\n.qutex-k:hover{border-color:var(--qutex-slate);z-index:1}\n.qutex-k:focus-visible{z-index:2}\n.qutex-k:active{background:var(--qutex-panel)}\n.qutex-k .katex{font-size:1.1em}\n.qutex-scroller{overflow-x:auto;background:var(--qutex-bg);border-bottom:1px solid var(--qutex-rule)}\n.qutex-surface{position:relative;display:inline-block;min-width:100%;padding:28px 24px;cursor:text;touch-action:pan-x pan-y}\n.qutex-out{min-height:70px;display:flex;align-items:center;justify-content:center}\n.qutex-out .katex-display{margin:0}\n.qutex-out .katex{font-size:calc(var(--qutex-scale)*1em)}\n.qutex-out [data-ph]{outline:1.5px dashed light-dark(#93a9b7,#557585);outline-offset:-1px;border-radius:2px;background:light-dark(rgba(46,111,142,.07),rgba(111,176,207,.1))}\n.qutex-out [data-act]{outline:1.5px solid var(--qutex-accent);background:rgba(227,18,11,.08)}\n.qutex-out .qutex-chem{background:light-dark(#eef3f6,#1d2f38);outline:1.5px solid var(--qutex-slate);border-radius:3px;padding:0 3px;color:var(--qutex-slate)}\n.qutex-caret{position:absolute;width:2px;background:var(--qutex-accent);pointer-events:none;animation:qutex-blink 1.1s steps(1) infinite}\n.qutex-surface:not(.focus) .qutex-caret{opacity:.25;animation:none}\n@keyframes qutex-blink{50%{opacity:0}}\n.qutex-sel{position:absolute;pointer-events:none;background:rgba(46,111,142,.22);border-radius:2px}\n.qutex-ta{position:absolute;width:2px;height:20px;opacity:0;border:0;padding:0;margin:0;resize:none;overflow:hidden;font-size:16px;color:transparent;background:transparent;caret-color:transparent;pointer-events:none}\n.qutex-pv{text-align:center;margin-top:14px;padding-top:10px;border-top:1px dashed var(--qutex-rule);font-size:14px;color:var(--qutex-mute)}\n.qutex-pv .katex{font-size:1.5em;color:var(--qutex-ink)}\n.qutex-code{display:block;width:100%;min-height:140px;border:0;border-bottom:1px solid var(--qutex-rule);background:var(--qutex-bg);color:var(--qutex-ink);font:17px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:18px;resize:vertical}\n.qutex [hidden]{display:none!important}\n.qutex-msg{margin:0;padding:0 12px;font-size:14px;color:var(--qutex-mute)}\n.qutex-msg:not(:empty){padding:8px 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-msg.err{color:var(--qutex-accent)}\n.qutex-nav{display:flex;flex-wrap:wrap;padding:8px 13px 9px 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-nav .qutex-grow{flex:1}\n.qutex-secbar{display:flex;flex-wrap:wrap;padding:8px 13px 9px 12px;border-bottom:1px solid var(--qutex-rule)}\n.qutex-secbar button{position:relative;min-height:40px;padding:0 12px;margin:0 -1px -1px 0;background:var(--qutex-key);border:1px solid var(--qutex-rule);cursor:pointer;color:var(--qutex-mute);font-size:14px;white-space:nowrap}\n.qutex-secbar button:hover{border-color:var(--qutex-slate);z-index:1}\n.qutex-secbar button.on{background:var(--qutex-ink);border-color:var(--qutex-ink);color:var(--qutex-bg);font-weight:600;z-index:1}\n.qutex-secbar button.on+button.on{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--qutex-bg) 40%,transparent)}\n.qutex-pane{padding:10px 13px 11px 12px}\n.qutex-pane+.qutex-pane{border-top:1px solid var(--qutex-rule)}\n.qutex-cap{display:none;font-size:13px;color:var(--qutex-mute);margin:0 0 6px}\n.qutex-panes.multi .qutex-cap{display:block}\n.qutex-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}\n.qutex-keys .qutex-k{min-height:48px;padding:0 4px;overflow:hidden}\n/* toolbars: no gaps, neighbouring buttons share one border */\n.qutex-nav .qutex-k,.qutex-keys .qutex-k,.qutex-grp .qutex-k,.qutex-envbar .qutex-k{margin:0 -1px -1px 0}\n.qutex-envbar{display:none;flex-wrap:wrap;padding:0 13px 13px 12px}\n.qutex-envbar.show{display:flex}\n.qutex-envbar span{font-size:14px;color:var(--qutex-mute);align-self:center;margin-right:8px}\n.qutex.code .qutex-vis{display:none}\n.qutex-dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;z-index:1000}\n.qutex-dlg.show{display:flex}\n.qutex-box{background:var(--qutex-bg);border-top:3px solid var(--qutex-accent);width:min(560px,100%);padding:16px;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.25)}\n.qutex-box h3{margin:0;font-size:19px;line-height:1.2}\n.qutex-dta{width:100%;min-height:90px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--qutex-rule);background:var(--qutex-bg);color:var(--qutex-ink)}\n.qutex-row{display:flex;gap:8px;justify-content:flex-end}\n.qutex-ok{background:var(--qutex-ink)!important;color:var(--qutex-bg)!important;border-color:var(--qutex-ink)!important}\n/* toolbar: 'focus' \u2014 tools appear only while the editor is active (used by the Editor.js tool) */\n.qutex[data-toolbar=focus]:not(.qutex-active){background:transparent;border-top-color:transparent}\n.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-bar,.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-tools,.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-caret{display:none}\n.qutex[data-toolbar=focus]:not(.qutex-active) .qutex-scroller{background:transparent;border-bottom-color:transparent}\n.qutex[data-toolbar=focus] .qutex-bar{order:3;border-top:1px solid var(--qutex-rule)}\n.qutex[data-toolbar=focus] .qutex-tools{order:4}\n.qutex[data-toolbar=false] .qutex-tools{display:none}\n.qutex-static{overflow-x:auto;padding:6px 0}\n@media(max-width:520px){.qutex-seg button{padding:0 11px}.qutex-bar .qutex-sp{display:none}.qutex-nav .qutex-grow{display:none}}\n@media (prefers-reduced-motion:reduce){.qutex-caret{animation:none}}\n";
 
   // src/editor/static.js
   function injectStyles(doc = document) {
@@ -844,7 +842,8 @@ var QuTeX = (() => {
     toolbar: true,
     viewSwitch: true,
     theme: "light",
-    tabs: TAB_KEYS,
+    sections: SECTION_KEYS,
+    open: ["basic"],
     scale: 1.9,
     autofocus: false,
     readOnly: false,
@@ -889,7 +888,7 @@ var QuTeX = (() => {
     R.innerHTML = template();
     host.appendChild(R);
     const q = (s) => R.querySelector(s);
-    const out = q(".qutex-out"), surf = q(".qutex-surface"), caretEl = q(".qutex-caret"), selEl = q(".qutex-sel"), ta = q(".qutex-ta"), code = q(".qutex-code"), msg = q(".qutex-msg"), scroller = q(".qutex-scroller"), pv = q(".qutex-pv"), envbar = q(".qutex-envbar"), dlg = q(".qutex-dlg"), dta = q(".qutex-dta"), keys = q(".qutex-keys"), tabs = q(".qutex-tabs"), nav = q(".qutex-nav");
+    const out = q(".qutex-out"), surf = q(".qutex-surface"), caretEl = q(".qutex-caret"), selEl = q(".qutex-sel"), ta = q(".qutex-ta"), code = q(".qutex-code"), msg = q(".qutex-msg"), scroller = q(".qutex-scroller"), pv = q(".qutex-pv"), envbar = q(".qutex-envbar"), dlg = q(".qutex-dlg"), dta = q(".qutex-dta"), panes = q(".qutex-panes"), secbar = q(".qutex-secbar"), nav = q(".qutex-nav");
     if (!o.viewSwitch) q(".qutex-seg").hidden = true;
     let root = row();
     let caret = { row: root, i: 0 };
@@ -1955,24 +1954,13 @@ var QuTeX = (() => {
       on(b, "pointerdown", (e) => e.preventDefault());
       on(b, "click", () => setView(b.dataset.m));
     });
-    on(q(".qutex-grp"), "click", async (e) => {
+    on(q(".qutex-grp"), "click", (e) => {
       const a = e.target.closest("[data-a]");
       if (!a) return;
       if (a.dataset.a === "zo" || a.dataset.a === "zi") {
         o.scale = Math.min(3.2, Math.max(1, o.scale + (a.dataset.a === "zi" ? 0.2 : -0.2)));
         R.style.setProperty("--qutex-scale", o.scale);
         refresh();
-      }
-      if (a.dataset.a === "copy") {
-        try {
-          await navigator.clipboard.writeText(ex(root));
-          setMsg(T.copied);
-        } catch (err) {
-          setView("latex");
-          code.focus();
-          code.select();
-          setMsg(T.copyFallback);
-        }
       }
     });
     q(".qutex-grp").querySelectorAll("button").forEach((b) => on(b, "pointerdown", (e) => e.preventDefault()));
@@ -2032,7 +2020,7 @@ var QuTeX = (() => {
     const box = "\\textcolor{#8aa3b3}{\\square}";
     const lab = (s) => s.replaceAll("\u25A1", box);
     const chemOk = hasMhchem();
-    const tabList = (o.tabs || TAB_KEYS).filter((t) => PAL[t] && (t !== "chemistry" || chemOk));
+    const secList = (o.sections || o.tabs || SECTION_KEYS).filter((t) => PAL[t] && (t !== "chemistry" || chemOk));
     const mkKey = (html, fn, aria) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -2051,26 +2039,63 @@ var QuTeX = (() => {
       if (!labelCache.has(l)) labelCache.set(l, K.renderToString((l.includes("\\begin") ? "\\footnotesize " : "\\displaystyle ") + lab(l), { throwOnError: false, trust: true }));
       return labelCache.get(l);
     };
-    let curTab = tabList[0];
-    function showTab(t) {
-      curTab = t;
-      [...tabs.children].forEach((b) => {
-        b.classList.toggle("on", b.dataset.t === t);
-        b.setAttribute("aria-selected", b.dataset.t === t);
-      });
-      keys.replaceChildren(...PAL[t].map((k) => mkKey(klabel(k.label), () => view === "latex" ? codeInsert(k.code ?? k.label.replaceAll("\u25A1", ""), k.chem) : act(() => {
-        commitEntry();
-        k.run(ops);
-      }), k.label.replace(/[\\{}□]/g, " ").trim())));
+    let open = new Set(o.open || ["basic"]);
+    if (o.storageKey) {
+      try {
+        const s = JSON.parse(localStorage.getItem(o.storageKey + ":sections"));
+        if (Array.isArray(s)) open = new Set(s);
+      } catch (e) {
+      }
     }
-    tabList.forEach((t) => {
+    const paneCache = /* @__PURE__ */ new Map();
+    function pane(t) {
+      if (!paneCache.has(t)) {
+        const p = document.createElement("div");
+        p.className = "qutex-pane";
+        p.dataset.s = t;
+        const cap = document.createElement("div");
+        cap.className = "qutex-cap";
+        const grid = document.createElement("div");
+        grid.className = "qutex-keys";
+        grid.append(...PAL[t].map((k) => mkKey(klabel(k.label), () => view === "latex" ? codeInsert(k.code ?? k.label.replaceAll("\u25A1", ""), k.chem) : act(() => {
+          commitEntry();
+          k.run(ops);
+        }), k.label.replace(/[\\{}□]/g, " ").trim())));
+        p.append(cap, grid);
+        paneCache.set(t, p);
+      }
+      return paneCache.get(t);
+    }
+    function showSections() {
+      const list = secList.filter((t) => open.has(t));
+      [...secbar.children].forEach((b) => {
+        const on2 = open.has(b.dataset.s);
+        b.classList.toggle("on", on2);
+        b.setAttribute("aria-pressed", on2);
+      });
+      panes.replaceChildren(...list.map(pane));
+      panes.classList.toggle("multi", list.length > 1);
+      panes.querySelectorAll(".qutex-pane").forEach((p) => p.firstChild.textContent = T.sections[p.dataset.s]);
+      if (o.storageKey) {
+        try {
+          localStorage.setItem(o.storageKey + ":sections", JSON.stringify([...open]));
+        } catch (e) {
+        }
+      }
+    }
+    function toggleSection(t, force) {
+      const on2 = force ?? !open.has(t);
+      if (on2) open.add(t);
+      else open.delete(t);
+      showSections();
+    }
+    secList.forEach((t) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.dataset.t = t;
-      b.setAttribute("role", "tab");
+      b.dataset.s = t;
       b.addEventListener("pointerdown", (e) => e.preventDefault());
-      b.onclick = () => showTab(t);
-      tabs.append(b);
+      b.onclick = () => toggleSection(t);
+      secbar.append(b);
     });
     const NAV = [
       ["\u2190", "left", () => view === "latex" ? codeKey("left") : act(() => step(-1), "nav")],
@@ -2111,7 +2136,6 @@ var QuTeX = (() => {
       zo.setAttribute("aria-label", T.smaller);
       zi.title = T.larger;
       zi.setAttribute("aria-label", T.larger);
-      q("[data-a=copy]").textContent = T.copy;
       ta.setAttribute("aria-label", T.inputLabel);
       code.setAttribute("aria-label", T.codeLabel);
       nav.querySelectorAll("[data-k]").forEach((b) => {
@@ -2119,7 +2143,9 @@ var QuTeX = (() => {
         b.setAttribute("aria-label", T.nav[b.dataset.k]);
         if (b.dataset.k === "clear") b.textContent = T.clear;
       });
-      [...tabs.children].forEach((b) => b.textContent = T.tabs[b.dataset.t]);
+      secbar.setAttribute("aria-label", T.sectionsLabel);
+      [...secbar.children].forEach((b) => b.textContent = T.sections[b.dataset.s]);
+      panes.querySelectorAll(".qutex-pane").forEach((p) => p.firstChild.textContent = T.sections[p.dataset.s]);
       envbar.querySelector("span").textContent = T.matrix;
       envbar.querySelectorAll("[data-k]").forEach((b) => b.textContent = T[b.dataset.k]);
       q("[data-a=dcancel]").textContent = T.cancel;
@@ -2156,6 +2182,15 @@ var QuTeX = (() => {
         applyLang();
       },
       getLang: () => o.lang,
+      /** Palette sections currently shown. */
+      getOpenSections: () => secList.filter((t) => open.has(t)),
+      /** Show exactly these palette sections. */
+      setOpenSections(list) {
+        open = new Set(list);
+        showSections();
+      },
+      /** Show or hide one palette section (toggles when `on` is omitted). */
+      toggleSection,
       focus() {
         if (view === "latex") code.focus();
         else {
@@ -2183,7 +2218,7 @@ var QuTeX = (() => {
       q(".qutex-bar").hidden = true;
     }
     applyLang();
-    showTab(curTab);
+    showSections();
     refresh();
     setView(view, true);
     if (o.autofocus) api.focus();
@@ -2255,7 +2290,8 @@ var QuTeX = (() => {
         view: this.data.display ? "display" : "normal",
         lang: this.config.lang || "en",
         toolbar: this.config.toolbar ?? "focus",
-        tabs: this.config.tabs,
+        sections: this.config.sections || this.config.tabs,
+        open: this.config.open || ["basic"],
         scale: this.config.scale || 1.5,
         theme: this.config.theme || "light",
         onChange: () => {

@@ -4,7 +4,7 @@ import {ex} from './core/serializer.js';
 
 export {QuTeXEditor} from './editor/QuTeXEditor.js';
 export {renderStatic, injectStyles, toHTML} from './editor/static.js';
-export {PALETTE, TAB_KEYS} from './editor/palette.js';
+export {PALETTE, SECTION_KEYS, TAB_KEYS} from './editor/palette.js';
 export {setKatex, getKatex, hasMhchem} from './core/katex.js';
 export {locales, addLocale, strings} from './i18n/index.js';
 export {parse, ex as toLatex};
