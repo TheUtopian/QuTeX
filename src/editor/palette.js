@@ -62,7 +62,7 @@ export const PALETTE = {
     chemK('e-', '\\ce{e-}'), chemK('^{1}_{0}n', '\\ce{^{1}_{0}n}'), chemK('^{4}_{2}He', '\\ce{^{4}_{2}He}'), chemK('$\\gamma$', '\\ce{$\\gamma$}'),
     // states, precipitate and gas, hydrates, complexes, cells, fractions
     chemK('(s)'), chemK('(l)'), chemK('(g)'), chemK('(aq)'), chemK(' v', '\\ce{A v}'), chemK(' ^', '\\ce{A ^}'),
-    chemK('*', '\\ce{CuSO4*5H2O}'), chemK('[‸]', '\\ce{[Cu(NH3)4]^2+}'), chemK(' | ', '\\ce{Zn | Zn^2+}'), chemK(' || ', '\\ce{A || B}'), chemK('1/2', '\\ce{1/2O2}'),
+    chemK('*', '\\ce{A*B}'), chemK('[‸]', '\\ce{[H3]}'), chemK(' | ', '\\ce{Zn | Zn^2+}'), chemK(' || ', '\\ce{A || B}'), chemK('1/2', '\\ce{1/2O2}'),
     // units (\pu)
     unitK('°C'), unitK('K'), unitK('kJ mol-1'), unitK('mol L-1'), unitK('kPa'), unitK('g mol-1'),
     // thermodynamics and equilibria (math, outside \ce)
